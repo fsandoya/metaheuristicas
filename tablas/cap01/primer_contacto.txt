@@ -1,0 +1,5 @@
+Instancia eil51: 51 ciudades, distancias EUC_2D
+Distancia entre las ciudades 1 y 2: 12
+¿Es un ciclo válido el recorrido publicado? True
+Longitud del recorrido óptimo: 426
+Ciclo al azar (semilla 1): longitud 1606, gap 277.00 %

@@ -1,0 +1,10 @@
+# Dependencias del código del libro (Python >= 3.12).
+# Versiones mínimas; el código se probó con las de la Tabla A.1 del
+# apéndice A.
+numpy>=1.26
+matplotlib>=3.8
+networkx>=3.2
+pytest>=8.0
+# SciPy trae HiGHS (scipy.optimize.milp, desde la 1.9), el solver de
+# programación entera que usan el capítulo 15 y el apéndice B.
+scipy>=1.9

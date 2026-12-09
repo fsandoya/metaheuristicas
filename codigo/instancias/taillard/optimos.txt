@@ -1,0 +1,27 @@
+# Makespan optimo de las instancias ta001 a ta020 de Taillard (1993).
+# Fuente: Brunner, O. (2025). Permutation flow-shop, Taillard and VFR
+# benchmarks best known solutions (version 7) [conjunto de datos].
+# Zenodo. https://doi.org/10.5281/zenodo.17028980 (CC BY 4.0),
+# consultado el 2026-12-06. En las 20 instancias la cota inferior
+# y la superior coinciden (columna Optimal = 1). Ver FUENTE.md.
+# Columnas: nombre y makespan optimo.
+ta001 1278
+ta002 1359
+ta003 1081
+ta004 1293
+ta005 1235
+ta006 1195
+ta007 1234
+ta008 1206
+ta009 1230
+ta010 1108
+ta011 1582
+ta012 1659
+ta013 1496
+ta014 1377
+ta015 1419
+ta016 1397
+ta017 1484
+ta018 1538
+ta019 1593
+ta020 1591

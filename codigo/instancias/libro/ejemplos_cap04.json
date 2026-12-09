@@ -1,0 +1,46 @@
+{
+  "_comentario": "Datos de los ejemplos y ejercicios del capitulo 4. Ver LEEME.md. Los indices empiezan en 0; el texto numera desde 1.",
+  "contenedores": {
+    "_comentario": "BPP: pesos de ocho bultos y capacidad de cada pallet, en cientos de kg. Datos ilustrativos.",
+    "pesos": [7, 6, 6, 5, 4, 3, 2, 2],
+    "capacidad": 10
+  },
+  "tecnicos": {
+    "_comentario": "GAP: tres tecnicos (agentes) y siete ordenes de mantenimiento (tareas); costos en dolares, horas y horas disponibles. Datos ilustrativos.",
+    "costos": [[30, 42, 25, 48, 33, 41, 22],
+               [40, 30, 34, 38, 21, 52, 31],
+               [21, 50, 28, 61, 39, 30, 19]],
+    "horas": [[3, 4, 2, 5, 3, 4, 2],
+              [4, 3, 3, 4, 2, 5, 3],
+              [2, 5, 3, 6, 4, 3, 2]],
+    "disponibles": [8, 7, 8]
+  },
+  "taller_camiones": {
+    "_comentario": "Una maquina: cinco camiones; p horas de trabajo, d hora comprometida, w prioridad. Datos ilustrativos.",
+    "p": [5, 6, 4, 3, 8],
+    "d": [17, 7, 13, 18, 12],
+    "w": [2, 1, 3, 1, 3]
+  },
+  "taller_metalmecanico": {
+    "_comentario": "Job shop 3 x 3: ruta de cada pedido como [maquina, horas]. Lo usa el solucionario (ejercicio 4.2). Datos ilustrativos.",
+    "maquinas": ["Corte", "Soldadura", "Pintura"],
+    "operaciones": [[[0, 3], [1, 3], [2, 2]],
+                    [[1, 2], [0, 4], [2, 3]],
+                    [[0, 2], [2, 4], [1, 3]]]
+  },
+  "torneo": {
+    "_comentario": "TTP con cuatro equipos; las distancias salen de ecuador33_mtop.csv.",
+    "sedes": ["Quito", "Guayaquil", "Cuenca", "Loja"],
+    "maximo": 3
+  },
+  "examenes": {
+    "_comentario": "Ocho examenes; conflictos [i, k, estudiantes en comun]; total de estudiantes. Datos ilustrativos.",
+    "nombres": ["Investigación de Operaciones", "Estadística", "Simulación", "Metaheurísticas", "Transporte", "Inventarios", "Economía", "Inglés"],
+    "siglas": ["IO", "EST", "SIM", "MET", "TRA", "INV", "ECO", "ING"],
+    "conflictos": [[0, 1, 12], [0, 2, 8], [0, 3, 15], [1, 2, 10], [1, 3, 7],
+                   [2, 3, 9], [0, 4, 6], [2, 4, 4], [4, 5, 11], [4, 6, 7],
+                   [5, 6, 6], [1, 5, 5], [3, 5, 2], [3, 7, 3], [6, 7, 8],
+                   [1, 6, 4]],
+    "estudiantes": 60
+  }
+}

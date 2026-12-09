@@ -1,0 +1,12 @@
+NOMBRE: mochila4_cap03
+COMENTARIO: furgon de reparto y cuatro envios (cap. 3). Datos ilustrativos.
+# Capacidad del furgon y pesos de los envios en cientos de kilogramos;
+# valor: ingreso por transportar el envio, en decenas de dolares.
+CAPACIDAD: 7
+OBJETOS: 4
+# j valor peso
+1 10 4
+2 8 2
+3 12 5
+4 9 2
+FIN

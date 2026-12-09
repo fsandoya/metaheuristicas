@@ -1,0 +1,6 @@
+# Archivos que Git no debe subir al repositorio.
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/

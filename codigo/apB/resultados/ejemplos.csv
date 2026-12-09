@@ -1,0 +1,4 @@
+instancia,valor,cota,optimo,rondas,desigualdades,nodos,segundos
+ta001,1278,1278.0,1,1,0,98,6.6
+ta011,1624,1534.9469,0,1,0,25571,300.0
+A-n32-k5,,773.0,0,148,241,3376,600.0

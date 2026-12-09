@@ -1,0 +1,6 @@
+gap(valor: Numero, referencia: Numero, sentido: str = 'min') -> float
+    Gap porcentual respecto del óptimo o mejor valor conocido.
+
+    Para minimizar: 100 (f - f_ref) / f_ref. Para maximizar:
+    100 (f_ref - f) / f_ref. Un gap negativo indica que se mejoró
+    la referencia.
