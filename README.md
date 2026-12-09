@@ -95,4 +95,13 @@ resolver problemas complejos* (3.ª ed.). JB Grupo Editorial.
 
 ## Licencia
 
-Por definir. Mientras el autor no publique una licencia, todos los derechos están reservados.
+El código se distribuye con la licencia MIT (archivo
+[`LICENSE`](LICENSE)): se puede usar, modificar y redistribuir, también
+con fines comerciales, siempre que se conserven el aviso de derechos de
+autor y el texto de la licencia. Se entrega sin garantía de ningún tipo.
+
+La licencia MIT no cubre los datos tomados de otras fuentes en
+`codigo/instancias/`: conservan las condiciones de sus fuentes, que se
+indican en cada `FUENTE.md` y en `codigo/instancias/libro/LEEME.md`. En
+particular, los datos de OpenStreetMap tienen la licencia ODbL. El texto
+del libro no está en este repositorio.
