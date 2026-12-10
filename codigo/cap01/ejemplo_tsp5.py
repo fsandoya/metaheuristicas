@@ -92,7 +92,7 @@ def escribir_tabla_ciclos(datos: list[dict]) -> None:
                       tipo])
     escribir_tabla_latex(
         carpeta_tablas(1) / "tsp5_ciclos.tex",
-        ["Nº", "Ciclo", "Longitud (min)", "Vecinos mejores", ""],
+        ["N.º", "Ciclo", "Longitud (min)", "Vecinos mejores", ""],
         filas,
         alineacion="rlrrl",
         fuente="cap01/ejemplo_tsp5.py (enumeración, sin aleatoriedad)",
@@ -108,7 +108,7 @@ def dibujar_paisaje(datos: list[dict]) -> None:
     figura, ejes = crear_figura(proporcion=0.55)
     posicion = {}
     for k, d in enumerate(datos):
-        x = 1.4 * (k % 4) + 0.7 * ((k // 4) % 2)  # zigzag: separa puntos
+        x = 1.5 * (k % 4) + 0.75 * ((k // 4) % 2)  # zigzag: separa puntos
         posicion[tuple(d["ciclo"])] = (x, d["valor"])
     for d in datos:
         x1, y1 = posicion[tuple(d["ciclo"])]
@@ -126,10 +126,10 @@ def dibujar_paisaje(datos: list[dict]) -> None:
                       xytext=(5, -2), textcoords="offset points",
                       fontsize=6.5, zorder=3,
                       bbox={"facecolor": "white", "edgecolor": "none",
-                            "pad": 0.4, "alpha": 0.85})
+                            "pad": 0.6, "alpha": 1.0})
     ejes.set_xticks([])
     ejes.spines["bottom"].set_visible(False)
-    ejes.set_xlim(-0.2, 6.6)
+    ejes.set_xlim(-0.2, 6.9)
     ejes.set_ylabel("Longitud del ciclo (min)")
     guardar_figura(figura, carpeta_figuras(1) / "paisaje_tsp5.pdf")
 

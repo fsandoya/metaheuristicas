@@ -160,7 +160,8 @@ def filas_ciudades() -> list[list]:
     for c in sorted(km, key=lambda c: -km[c][1]):
         valor = costo(np.array(km[c], dtype=float), puntos, pesos)
         marca = r"$^{*}$" if c in DEMANDA else ""
-        filas.append([c + marca, km[c][0], km[c][1], f"{valor:.1f}"])
+        x, y = (f"\\({v}\\)" for v in km[c])  # signo menos matemático
+        filas.append([c + marca, x, y, f"{valor:.1f}"])
     return filas
 
 

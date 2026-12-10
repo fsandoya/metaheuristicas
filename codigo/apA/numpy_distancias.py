@@ -6,7 +6,7 @@ ciclos de Python (``mh.distancias.matriz_distancias`` y
 Comprueba que dan lo mismo en eil51 y en 1000 puntos al azar
 (semilla 1) y mide cuántas veces más rápida es cada versión con numpy:
 el menor tiempo de cinco repeticiones de cada una. Los tiempos
-dependen de la computadora; las razones cambian menos.
+dependen del computador; las razones cambian menos.
 
 Uso, desde la carpeta codigo/:  python -m apA.numpy_distancias
 """

@@ -29,7 +29,7 @@ import sys
 
 from apB import RESULTADOS, TABLAS
 from apB.recubrimiento import recubrimiento_highs
-from cap03.ejemplo_gasolineras import leer_datos
+from cap03.ejemplo_gasolineras import km_entero, leer_datos
 from cap04.datos import ciudades_ecuador
 from cap04.ejemplo_ciudades import RADIO
 from cap09.experimento import CSV_CORRIDAS, guardar, leer
@@ -150,7 +150,7 @@ def gasolineras() -> dict:
         "HgGasVariables": n * (n - 1) + n - 1,
         "HgGasRestricciones": 2 * n + (n - 1) * (n - 2),
         "HgGasRecorrido": recorrido(r.solucion),
-        "HgGasKm": f"{r.valor / 1000:.1f}",
+        "HgGasKm": km_entero(r.valor),  # como en la sección 3.6.2
         "HgGasNodos": r.nodos,
         "HgGasCotaMtz": f"{cota_mtz(metros) / 1000:.1f}",
     }

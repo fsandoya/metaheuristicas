@@ -85,8 +85,15 @@ def texto_ciclo(ciclo: list[int]) -> str:
 
 
 def km(metros: float) -> str:
-    """Metros a kilómetros con un decimal."""
+    """Metros a kilómetros con un decimal, como en la tabla."""
     return f"{metros / 1000:.1f}"
+
+
+def km_entero(metros: float) -> str:
+    """Longitud de un ciclo en kilómetros enteros. La tabla redondea
+    cada tramo a 0.1 km, así que su suma puede diferir en décimas de
+    la longitud en metros; en kilómetros enteros coinciden."""
+    return f"{metros / 1000:.0f}"
 
 
 def escribir_matriz(distancias: list[list[int]]) -> None:
@@ -133,9 +140,10 @@ def dibujar(lugares: list[Lugar], mapa: dict, optimo: list[int],
     """Figura con el recorrido óptimo y su inverso."""
     estilo_libro()
     figura, (a, b) = crear_paneles(2, proporcion=0.98)
-    panel(a, lugares, mapa, optimo, f"(a) Óptimo: {km(largos[0])} km")
+    panel(a, lugares, mapa, optimo,
+          f"(a) Óptimo: {km_entero(largos[0])} km")
     panel(b, lugares, mapa, inverso,
-          f"(b) Sentido contrario: {km(largos[1])} km")
+          f"(b) Sentido contrario: {km_entero(largos[1])} km")
     figura.tight_layout(pad=0.3, w_pad=0.8)
     guardar_figura(figura, carpeta_figuras(3) / "gasolineras.pdf")
 
@@ -162,11 +170,11 @@ def main() -> None:
         "GasCiclos": len(ciclos),
         "GasEstados": len(tablas["H"]),
         "GasRecorrido": texto_ciclo(optimo),
-        "GasKm": km(largo),
+        "GasKm": km_entero(largo),
         "GasInverso": texto_ciclo(inverso),
-        "GasKmInverso": km(largo_inverso),
+        "GasKmInverso": km_entero(largo_inverso),
         "GasExceso": f"{100 * (largo_inverso - largo) / largo:.0f}",
-        "GasKmPeor": km(ciclos[-1][0]),
+        "GasKmPeor": km_entero(ciclos[-1][0]),
         "GasParesAsimetricos": asimetricos,
         "GasPares": n * (n - 1) // 2,
         "GasAtajos": len(ternas),

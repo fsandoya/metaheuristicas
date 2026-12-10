@@ -123,7 +123,7 @@ def test_version_minima_de_python_en_todo_el_libro():
         assert f"Python {minima} o posterior" in texto
     entorno = (RAIZ_LIBRO / "capitulos" / "cap01" /
                "sec01_7_entorno.tex").read_text(encoding="utf-8")
-    assert "cinco paquetes" in entorno and "SciPy" in entorno
+    assert "cinco paquetes" in entorno and "scipy" in entorno
 
 
 def test_tabla_de_versiones_con_los_dos_entornos():

@@ -331,9 +331,17 @@ def test_held_karp_en_las_gasolineras():
     inverso = [0, *reversed(ciclo[1:])]
     cifras = leer_cifras("gasolineras_cifras.tex")
     assert cifras["GasRecorrido"] == "0-8-7-3-2-4-1-5-6-0"
-    assert cifras["GasKm"] == f"{valor / 1000:.1f}"
+    assert cifras["GasKm"] == f"{valor / 1000:.0f}" == "52"
     assert cifras["GasKmInverso"] == (
-        f"{longitud_ciclo(inverso, d) / 1000:.1f}")
+        f"{longitud_ciclo(inverso, d) / 1000:.0f}")
+    # En km enteros, la longitud coincide con la suma de los tramos de
+    # la Tabla 3.7, que están redondeados a 0.1 km.
+    peor = ejemplo_gasolineras.enumerar(d)[-1][1]
+    for c, clave in ((ciclo, "GasKm"), (inverso, "GasKmInverso"),
+                     (peor, "GasKmPeor")):
+        tabla = sum(float(ejemplo_gasolineras.km(d[a][b]))
+                    for a, b in zip(c, [*c[1:], c[0]]))
+        assert f"{tabla:.0f}" == cifras[clave]
     assert int(cifras["GasGasolineras"]) == 8
     # Las cifras de cinco dígitos llevan el espacio fino de los miles.
     ciclos = int(cifras["GasCiclos"].replace(r"\,", ""))

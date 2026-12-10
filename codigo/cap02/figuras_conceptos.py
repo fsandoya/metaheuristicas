@@ -76,6 +76,13 @@ def posiciones_geograficas(red: Red) -> list[tuple[float, float]]:
     return [(lon, lat) for lat, lon in red.coordenadas]
 
 
+def alinear_titulos(ejes) -> None:
+    """Ancla cada panel arriba: los títulos quedan a la misma altura
+    aunque los paneles tengan alturas distintas."""
+    for panel in ejes:
+        panel.set_anchor("N")
+
+
 def dibujar_digrafo_grafo() -> None:
     """(a) Rutas de cuatro camiones; (b) fronteras de América del Sur."""
     reparto = leer_red(LIBRO / "reparto13.red")
@@ -100,6 +107,7 @@ def dibujar_digrafo_grafo() -> None:
                 aristas(fronteras), rotulos=fronteras.nombres,
                 forma="round")
     ejes[1].set_title("(b) Fronteras terrestres", fontsize=8)
+    alinear_titulos(ejes)
     guardar_figura(figura, carpeta_figuras(2) / "digrafo_grafo.pdf")
 
 
@@ -114,6 +122,7 @@ def dibujar_arboles() -> None:
     arcos, posiciones = arborescencia(ARBOL, len(POS_ARBOL), RAIZ)
     dibujar_red(ejes[2], posiciones, arcos, dirigida=True)
     ejes[2].set_title("(c) Árbol con raíz en 2", fontsize=8)
+    alinear_titulos(ejes)
     guardar_figura(figura, carpeta_figuras(2) / "arboles.pdf")
 
 
@@ -159,7 +168,9 @@ def escribir_representaciones() -> Red:
                          alineacion="c|" + "c" * red.n, fuente=FUENTE)
     b = matriz_incidencia(red)
     columnas = [f"({i + 1},{j + 1})" for i, j, _ in aristas(red)]
-    filas = [[numeros[i], *map(int, b[i])] for i in range(red.n)]
+    # En modo matemático, para que -1 lleve el signo menos y no un guion.
+    filas = [[numeros[i], *(rf"\({int(v)}\)" for v in b[i])]
+             for i in range(red.n)]
     escribir_tabla_latex(carpeta_tablas(2) / "red4_incidencia.tex",
                          ["", *columnas], filas,
                          alineacion="c|" + "r" * len(columnas),

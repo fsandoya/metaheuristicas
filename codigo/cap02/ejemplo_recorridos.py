@@ -58,7 +58,7 @@ def dibujar_arboles(red: Red, padre_a, nivel_a, orden_p, padre_p):
          "(a) Anchura: país (nivel)"),
         (ejes[1], padre_p, [f"{posicion[v]}. {red.nombres[v]}"
                             for v in range(red.n)],
-         "(b) Profundidad: orden. país"),
+         "(b) Profundidad: orden de visita"),
     )
     for panel, padre, rotulos, titulo in paneles:
         arbol = [(padre[v], v) for v in range(red.n)

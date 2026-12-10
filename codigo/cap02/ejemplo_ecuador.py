@@ -54,6 +54,8 @@ ENLACES_PRIM = {
     "EcuRiobambaCuenca": ("Riobamba", "Cuenca"),
     "EcuCuencaMachala": ("Cuenca", "Machala"),
 }
+# Único enlace cuya distancia es de OSRM y no del MTOP (sección 2.1).
+ENLACE_OSRM = ("Quevedo", "Riobamba")
 # Dos subciclos que dan grado 2 a cada ciudad (sección 2.7), en la
 # numeración de Python: un triángulo y un hexágono.
 SUBCICLOS = [[1, 4, 6], [0, 2, 5, 7, 8, 3]]
@@ -157,7 +159,7 @@ def escribir_tabla_hamilton(red: Red) -> list[tuple[int, list[int]]]:
              for k, (largo, c) in enumerate(ciclos, start=1)]
     escribir_tabla_latex(
         carpeta_tablas(2) / "hamilton.tex",
-        ["Nº", "Ciclo hamiltoniano", "Longitud (km)"],
+        ["N.º", "Ciclo hamiltoniano", "Longitud (km)"],
         filas, alineacion="rlr", fuente=FUENTE,
     )
     return ciclos
@@ -301,6 +303,11 @@ def cifras_prim(red: Red) -> dict:
             for clave, (a, b) in ENLACES_PRIM.items()}
 
 
+def texto_lista(nombres: Sequence[str]) -> str:
+    """["a", "b", "c"] -> "a, b y c"."""
+    return ", ".join(nombres[:-1]) + " y " + nombres[-1]
+
+
 def main() -> None:
     red = leer_red(RUTA)
     d, p, traza_d = escribir_traza_dijkstra(red)
@@ -314,10 +321,12 @@ def main() -> None:
     dibujar_arboles(red, p, arbol)
     dibujar_hamilton(red, ciclos[0][1])
     n, m = red.n, num_aristas(red)
+    a, b = (red.nombres.index(c) for c in ENLACE_OSRM)
     cifras = {
         "EcuAristas": m,
         "EcuDensidad": m / (n * (n - 1) / 2),
         "EcuSuma": costo_total(aristas(red)),
+        "EcuQuevedoRiobamba": red.ady[a][b],
         **cifras_dijkstra(red, d, p, traza_d),
         **cifras_prim(red),
         "EcuAGM": costo_total(arbol),
@@ -325,6 +334,8 @@ def main() -> None:
         "EcuHamiltonMin": ciclos[0][0],
         "EcuHamiltonMax": ciclos[-1][0],
         "EcuImpares": len(impares),
+        "EcuImparesNombres": texto_lista([red.nombres[v]
+                                          for v in impares]),
         "EcuParesMin": opciones[0][0],
         "EcuParesMax": opciones[-1][0],
         "EcuCartero": costo_total(aristas(red)) + opciones[0][0],
