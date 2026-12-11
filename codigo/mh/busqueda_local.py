@@ -1,4 +1,4 @@
-"""Búsqueda local: descenso y descenso por vecindades variables (cap. 7).
+"""Búsqueda local: descenso y descenso de vecindad variable (cap. 7).
 
 Una vecindad se describe con tres funciones, reunidas en ``Vecindad``:
 los movimientos posibles desde una solución, el cambio Δf que produce
@@ -97,7 +97,7 @@ def vnd(
     x: Any, valor: Numero, vecindades: Sequence[Vecindad],
     regla: str = "primera", registro: Registro | None = None,
 ) -> tuple[Any, Numero]:
-    """Descenso por vecindades variables (Algoritmo 7.3).
+    """Descenso de vecindad variable (Algoritmo 7.3).
 
     Busca un movimiento que mejore en la vecindad k; si lo hay, lo
     aplica y vuelve a la primera vecindad; si no, pasa a la siguiente.

@@ -1,10 +1,10 @@
 """Ejemplo de la sección 7.7: VMC, 2-opt y VND en eil76.
 
 Desde el ciclo del vecino más cercano que empieza en la ciudad 1,
-aplica el descenso 2-opt y la VND (2-opt y Or-opt), los dos con
+aplica el descenso 2-opt y el VND (2-opt y Or-opt), los dos con
 primera mejora y listas de kappa = 10 candidatos, como en el
 experimento de la sección 7.7. Comprueba que los valores coinciden con
-los de cap07/resultados/experimento.csv y que la VND aplicada al ciclo
+los de cap07/resultados/experimento.csv y que el VND aplicado al ciclo
 del 2-opt llega al mismo resultado que desde el VMC. Escribe:
 
 - figuras/cap07/eil76.pdf: los tres ciclos;
@@ -50,7 +50,7 @@ def vecindades(c: list[list[int]]) -> tuple[Vecindad, Vecindad]:
 
 def etapas(c: list[list[int]]) -> dict[str, tuple]:
     """(ciclo, longitud, registro) del VMC desde la ciudad 1, del
-    descenso 2-opt desde el VMC y de la VND desde el VMC."""
+    descenso 2-opt desde el VMC y del VND desde el VMC."""
     dos_opt, or_opt = vecindades(c)
     vmc = vecino_mas_cercano(c, 0)
     inicial = longitud_ciclo(vmc, c)
@@ -85,7 +85,7 @@ def cruces(puntos: Sequence[Punto], ciclo: Sequence[int]) -> int:
 
 
 def comprobar(c: list[list[int]], resultado: dict[str, tuple]) -> None:
-    """Los valores coinciden con el experimento, y la VND aplicada al
+    """Los valores coinciden con el experimento, y el VND aplicado al
     ciclo del 2-opt hace lo mismo que desde el VMC."""
     filas = {f["busqueda"]: f for f in leer(CSV_TSPLIB)
              if f["instancia"] == INSTANCIA and f["inicio"] == "vmc"}

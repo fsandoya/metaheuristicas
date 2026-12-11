@@ -304,7 +304,7 @@ def test_el_ejemplo_a_mano():
     # ninguna ruta óptima aparece en A, B o C
     optimas = {frozenset(r) for r in rutas_optimas}
     assert not optimas & set(conjunto)
-    # es el óptimo local de la VND del Ejemplo 7.4
+    # es el óptimo local del VND del Ejemplo 7.4
     local = optimo_local_vnd(inst)
     assert {frozenset(r) for r in elegidas} == {
         frozenset(r) for r in local}

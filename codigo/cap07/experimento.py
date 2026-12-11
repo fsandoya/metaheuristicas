@@ -280,6 +280,9 @@ def cifras_reglas(optimo: int) -> dict:
         cifras[f"Reg{clave_i}ValorP"] = f"{prueba.valor_p:.3f}"
         cifras[f"Reg{clave_i}MejorGana"] = sum(
             1 for p, m in zip(primera, mejor) if m < p)
+    # el texto dice que, desde el VMC, la mejor mejora hizo más
+    # evaluaciones que la primera (al revés que en Hansen y Mladenović)
+    assert cifras["RegVmcMejorEval"] > cifras["RegVmcPrimeraEval"]
     return cifras
 
 

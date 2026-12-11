@@ -49,11 +49,14 @@ def cifras_flowshop() -> dict:
     todas = [list(s) for s in permutations(range(n))]
     valores = [makespan(s, tiempos) for s in todas]
     optimo, peor = min(valores), max(valores)
-    secuencia_peor = todas[valores.index(peor)]
+    peores = [s for s, v in zip(todas, valores) if v == peor]
+    assert len(peores) == 2  # el texto dice que las peores son dos
+    secuencia_peor = peores[0]  # los descensos parten de la primera
     vecindades = {"Ins": vecindad_insercion(tiempos),
                   "Int": vecindad_intercambio(tiempos)}
     cifras = {"LocFsOptimo": optimo, "LocFsPeor": peor,
               "LocFsPeorSecuencia": secuencia_texto(secuencia_peor),
+              "LocFsPeorSecuenciaDos": secuencia_texto(peores[1]),
               "LocFsOptimas": valores.count(optimo),
               "LocFsSecuencias": len(todas)}
     identidad = list(range(n))
@@ -124,9 +127,9 @@ def cifras_mdp() -> dict:
 
 
 def rutas_texto(rutas: Sequence[Sequence[int]]) -> str:
-    """0-5-2-1-9-0; 0-8-6-4-0 y 0-3-7-10-0."""
+    """0-5-2-1-9-0, 0-8-6-4-0 y 0-3-7-10-0."""
     textos = ["-".join(map(str, [0, *r, 0])) for r in rutas]
-    return "; ".join(textos[:-1]) + " y " + textos[-1]
+    return ", ".join(textos[:-1]) + " y " + textos[-1]
 
 
 def cifras_cvrp() -> dict:

@@ -460,7 +460,7 @@ def test_se_cruzan_distingue_un_cruce_de_un_extremo_comun():
 
 def test_ejemplo_eil76():
     """Coincide con el experimento; el 2-opt deja el ciclo sin cruces y
-    la VND llega al óptimo de TSPLIB."""
+    el VND llega al óptimo de TSPLIB."""
     tsplib = INSTANCIAS / "tsplib"
     inst = leer_tsplib(tsplib / f"{INSTANCIA}.tsp")
     c = inst.distancias.tolist()

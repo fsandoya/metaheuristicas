@@ -59,15 +59,25 @@ def texto_aristas(aristas, nombres: list[str]) -> str:
     return ", ".join(f"{nombres[a]}--{nombres[b]}" for a, b in aristas)
 
 
-def filas_traza(inicial, registro: Registro, nombres) -> list[list]:
+def celda_aristas(aristas, nombres: list[str]) -> str:
+    """Una arista por renglón, para que no se corte en el guion."""
+    renglones = r" \\ ".join(f"{nombres[a]}--{nombres[b]}"
+                             for a, b in aristas)
+    return (rf"\begin{{tabular}}[t]{{@{{}}l@{{}}}}{renglones}"
+            r"\end{tabular}")
+
+
+def filas_traza(inicial, registro: Registro, nombres,
+                celda=texto_aristas) -> list[list]:
     """Una fila por movimiento aplicado: aristas, Δf, longitud y
-    evaluaciones acumuladas hasta ese momento."""
+    evaluaciones acumuladas hasta ese momento. ``celda`` escribe las
+    aristas que salen y las que entran."""
     filas, ciclo = [], list(inicial)
     for paso, (_, (i, j), delta, valor, evals) in enumerate(
             registro.pasos, start=1):
         salen, entran = aristas_2opt(ciclo, i, j)
-        filas.append([paso, texto_aristas(salen, nombres),
-                      texto_aristas(entran, nombres),
+        filas.append([paso, celda(salen, nombres),
+                      celda(entran, nombres),
                       rf"\({delta}\)", valor, evals])
         ciclo = invertir_tramo(ciclo, i, j)
     return filas
@@ -86,13 +96,12 @@ def traza_descenso(vmc, c, nombres) -> dict[str, Registro]:
         regla_sup = r"\midrule " if filas else ""
         filas.append([regla_sup + rf"\multicolumn{{6}}{{@{{}}l}}"
                       rf"{{\emph{{{titulo}}}}}"])
-        filas += filas_traza(vmc, registro, nombres)
-    columna = r">{\raggedright\arraybackslash}p{2.45cm}"
+        filas += filas_traza(vmc, registro, nombres, celda_aristas)
     escribir_tabla_latex(
         carpeta_tablas(7) / "traza_descenso.tex",
         ["Paso", "Salen", "Entran", r"\(\Delta f\)", "Longitud",
          "Evaluaciones"], filas,
-        alineacion=f"@{{}}c{columna}{columna}rrr@{{}}",
+        alineacion="@{}cllrrr@{}",
         fuente=FUENTE)
     return registros
 
@@ -153,6 +162,7 @@ def main() -> None:
     azar_vnd = desde_ciclos_al_azar(c, [dos_opt, or_opt])
     valores = sorted(locales)
     assert valores == sorted(azar_2opt) and len(valores) == 3
+    assert azar_vnd[valores[2]] == 0  # el VND nunca termina en el peor
     primera, mejor = registros["primera"], registros["mejor"]
     cifras = {
         "LocOptimo": optimo,

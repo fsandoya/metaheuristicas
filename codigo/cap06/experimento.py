@@ -1,4 +1,4 @@
-"""Experimento 6.1: constructivas del TSP en TSPLIB (sección 6.4).
+"""Experimento 6.1: constructivas del TSP en TSPLIB (sección 6.9).
 
 Compara en las diez instancias de TSPLIB del capítulo 2 (las de la
 antigua Tabla 4 de la 2.ª edición):

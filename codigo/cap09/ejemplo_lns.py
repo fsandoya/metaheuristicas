@@ -1,6 +1,6 @@
 """Destrucción y reparación en el CVRP de diez clientes (sección 9.4).
 
-Parte del óptimo local de la VND del capítulo 7 (Ejemplo 7.4), que se
+Parte del óptimo local del VND del capítulo 7 (Ejemplo 7.4), que se
 obtiene desde la solución del barrido. Genera:
 
 - tablas/cap09/traza_lns.tex: la reparación voraz y la reparación con
@@ -61,7 +61,7 @@ def instancia():
 
 
 def optimo_local_vnd(inst) -> list[list[int]]:
-    """Óptimo local de la VND desde el barrido (Ejemplo 7.4)."""
+    """Óptimo local del VND desde el barrido (Ejemplo 7.4)."""
     dist = inst.distancias.tolist()
     inicial = barrido(inst)
     final, _ = vnd(inicial, costo_solucion(inicial, dist),

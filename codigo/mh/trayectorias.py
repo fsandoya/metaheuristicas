@@ -118,7 +118,7 @@ def vns(
 ) -> tuple[Any, Numero]:
     """Búsqueda de vecindad variable (Algoritmo 9.3) desde x.
     ``sacudir(x, k, rng)`` da un punto al azar de la vecindad N_k(x).
-    Con ``mejorar`` = descenso es la VNS básica; con la VND, la
+    Con ``mejorar`` = descenso es la VNS básica; con el VND, la
     general, y con ``sin_mejora``, la reducida. ``historia`` guarda
     (k, f del óptimo local nuevo, f de x) de cada iteración."""
     x, valor = mejorar(x, evaluar(x))  # línea 1

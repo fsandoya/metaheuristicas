@@ -5,7 +5,7 @@ Las tres soluciones, A, B y C, salen de PASOS pasos de destrucción y
 reparación como los de la sección 9.4: se quitan tres clientes al azar
 (``quitar_al_azar``) y se reinsertan con la inserción voraz o con la
 de arrepentimiento, con probabilidad 1/2 cada una. Los pasos pares
-parten del óptimo local de la VND (Ejemplo 7.4); el paso impar t,
+parten del óptimo local del VND (Ejemplo 7.4); el paso impar t,
 del barrido que empieza en la posición t mód 10. Se guardan las
 soluciones distintas y no óptimas en el orden en que aparecen, y se
 toman las de las posiciones ELEGIDAS (contando desde 0), escogidas
