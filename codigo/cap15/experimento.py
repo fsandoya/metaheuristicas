@@ -2,9 +2,9 @@
 conjunto A de CVRPLIB (sección 15.2).
 
 Instancias: las diez mayores del conjunto A (Augerat et al., 1995)
-que tienen solución óptima publicada en CVRPLIB, por número de nodos
-y, en empate, de vehículos: de A-n39-k6 a A-n65-k9. El gap se mide
-contra esos óptimos (archivos .sol de instancias/cvrplib/A).
+entre las que traen su solución óptima (archivo .sol) en
+instancias/cvrplib/A, por número de nodos y, en empate, de vehículos:
+de A-n39-k6 a A-n65-k9. El gap se mide contra esos óptimos.
 
 Cada corrida es el Algoritmo 15.1 (``alns_particion`` de
 ``mh.matheuristica``) con estos componentes:
@@ -90,7 +90,7 @@ def tamano(nombre: str) -> tuple[int, int]:
 
 
 def nombres_instancias() -> list[str]:
-    """Las diez mayores con solución publicada, de menor a mayor."""
+    """Las diez mayores con archivo .sol, de menor a mayor."""
     con_solucion = [p.stem for p in CARPETA.glob("*.sol")]
     return sorted(con_solucion, key=tamano)[-10:]
 
@@ -253,6 +253,9 @@ def main() -> None:
         "Instancias": len(NOMBRES), "Semillas": len(SEMILLAS),
         "Corridas": len(NOMBRES) * len(SEMILLAS),
         "Primera": NOMBRES[0], "Ultima": NOMBRES[-1],
+        # clientes: los nodos menos el depósito
+        "ClientesMin": min(tamano(n)[0] for n in NOMBRES) - 1,
+        "ClientesMax": max(tamano(n)[0] for n in NOMBRES) - 1,
         "Corto": corto, "Largo": largo, "Segmento": SEGMENTO,
         "Fraccion": f"{FRACCION:g}",
         "GapAhorros": f"{statistics.fmean(gaps(corto, 'inicial')):.2f}",

@@ -16,6 +16,7 @@ from cap03 import (
     decision,
     ejemplo_gasolineras,
     ejemplo_mochila,
+    figura_clases,
 )
 from conftest import CODIGO
 from mh.aleatorio import crear_generador, crear_generador_np
@@ -365,3 +366,34 @@ def test_atajos_de_las_gasolineras():
                       for i, j in combinations(range(9), 2))
     assert int(cifras["GasParesAsimetricos"]) == asimetricos
     assert int(cifras["GasPares"]) == 36
+
+
+def test_figura_de_las_clases_cada_rotulo_en_su_region():
+    """Figura 3.1: P queda dentro de NP y no toca la región NP-dura,
+    que sigue fuera del dibujo; el nombre de cada clase y sus
+    problemas caen en su región."""
+    fc = figura_clases
+    elipses = {"NP": fc.ELIPSE_NP, "P": fc.ELIPSE_P,
+               "duro": fc.ELIPSE_DURO}
+
+    def regiones(x: float, y: float) -> set[str]:
+        """Elipses que contienen el punto (x, y)."""
+        return {
+            nombre for nombre, ((cx, cy), ancho, alto) in elipses.items()
+            if ((x - cx) / (ancho / 2)) ** 2
+            + ((y - cy) / (alto / 2)) ** 2 < 1
+        }
+
+    esperadas = {"P": {"NP", "P"}, "NP-completo": {"NP", "duro"},
+                 "NP-duro": {"duro"}}
+    for x, clase, problemas in fc.REGIONES:
+        ultimo = fc.Y_PROBLEMA - fc.SEPARACION * (len(problemas) - 1)
+        for y in (fc.Y_CLASE, ultimo):
+            assert regiones(x, y) == esperadas[clase], (clase, y)
+    assert regiones(*fc.ROTULO_NP) == {"NP"}
+    (cx, cy), ancho, alto = fc.ELIPSE_P
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        x, y = cx + 0.49 * dx * ancho, cy + 0.49 * dy * alto
+        assert regiones(x, y) == {"NP", "P"}
+    (cx, _), ancho, _ = fc.ELIPSE_DURO
+    assert cx + ancho / 2 > fc.BORDE_DERECHO

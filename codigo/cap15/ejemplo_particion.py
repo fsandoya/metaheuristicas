@@ -129,8 +129,13 @@ def main() -> None:
         carpeta_tablas(15) / "ejemplo_rutas.tex",
         ["Columna", "Ruta", "Costo", "Viene de", "Elegida"], filas,
         alineacion="@{}clrcc@{}", decimales=1, fuente=FUENTE)
+    # la suma de los costos redondeados de la tabla y el valor
+    # redondeado difieren por el redondeo (leyenda de la Tabla 15.1)
+    suma = sum(round(conjunto[frozenset(r)][0], 1) for r in elegidas)
+    diferencia = abs(suma - round(valor, 1))
     cifras = {"Pasos": PASOS, "Quita": QUITA, "Rutas": len(conjunto),
               "Particiones": len(todas), "Valor": valor,
+              "Diferencia": f"{diferencia:.1f}",
               "Elegidas": rutas_texto(elegidas), "Optimo": optimo,
               "OptimoRutas": rutas_texto(rutas_optimas)}
     for nombre, x in soluciones.items():

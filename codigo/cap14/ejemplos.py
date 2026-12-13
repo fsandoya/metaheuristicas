@@ -186,6 +186,9 @@ def cifras_pso() -> dict:
     cifras = {
         "Omega": f"{OMEGA:g}", "Phi": f"{PHI:g}",
         "Semilla": SEMILLA_PSO, "Iteraciones": ITERACIONES,
+        # la caja X del ejemplo
+        "CajaXInf": f"{INFERIOR[0]:g}", "CajaXSup": f"{SUPERIOR[0]:g}",
+        "CajaYInf": f"{INFERIOR[1]:g}", "CajaYSup": f"{SUPERIOR[1]:g}",
         "CruceX": f"{cruce[0]:.2f}", "CruceY": f"{cruce[1]:.2f}",
         "OptimoF": f"{optimo_f:.2f}",
         "RiobambaF": f"{costo(rio, puntos, pesos):.1f}",
@@ -368,7 +371,7 @@ def main() -> None:
         filas_ciudades(), alineacion="@{}lrrr@{}", fuente=FUENTE)
     escribir_tabla_latex(
         tablas / "pso_traza.tex",
-        ["$k$", "$i$", r"$\mathbf{U}_1$", r"$\mathbf{U}_2$",
+        ["$t$", "$i$", r"$\mathbf{U}_1$", r"$\mathbf{U}_2$",
          r"$\mathbf{v}_i$", r"$\mathbf{x}_i$", r"$f(\mathbf{x}_i)$",
          r"$f(\mathbf{b}_i)$"],
         filas_traza_pso(), alineacion="@{}ccccccrr@{}",

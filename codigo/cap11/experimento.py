@@ -296,7 +296,11 @@ def cifras_del_perfil(optimo: int) -> dict:
                      if mejores[k] < mejores[k - 1])
         mitad = sel[len(sel) // 2:]
         actuales = [gap(int(f["actual"]), optimo) for f in mitad]
+        # el ciclo actual desde la última mejora (panel a del texto)
+        desde = [gap(int(f["actual"]), optimo) for f in sel[ultima:]]
         cifras |= {
+            f"Perfil{nombre}DesdeMin": f"{min(desde):.1f}",
+            f"Perfil{nombre}DesdeMax": f"{max(desde):.1f}",
             f"Perfil{nombre}Gap": f"{gap(mejores[-1], optimo):.2f}",
             f"Perfil{nombre}UltimaMejora": round(
                 int(sel[ultima]["evaluaciones"]) / 1000),

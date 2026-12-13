@@ -5,7 +5,8 @@
   las 33 ciudades del cuadro del MTOP, que ya no se puede enumerar.
 - Ejemplo B.2: el Algoritmo B.1 en las nueve ciudades, ronda por
   ronda, y las cotas de las relajaciones lineales del DFJ y del MTZ.
-- Ejemplo B.3: el modelo MTZ en las gasolineras de Guayaquil (3.7).
+- Ejemplo B.3: el modelo MTZ en las gasolineras de Guayaquil
+  (sección 3.6.2).
 - Ejemplo B.4: el modelo de dos índices en los diez clientes (4.7) y
   en A-n32-k5 de CVRPLIB, con K = 5 y un límite de LIMITE_CVRP
   segundos.

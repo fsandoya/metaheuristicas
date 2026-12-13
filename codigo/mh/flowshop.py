@@ -192,7 +192,8 @@ def sin_secuenciar(secuencia: Sequence[int], n: int) -> list[int]:
 def piezas_al_final(tiempos: Sequence[Sequence[int]]) -> Piezas:
     """Construcción de la 2.ª edición (sección 8.1): g(j) es el makespan
     de la secuencia parcial con j al final, y el trabajo elegido se
-    agrega al final. Es miope; el libro la usa solo en la traza a mano.
+    agrega al final. Es miope; el libro la usa en los ejemplos de las
+    secciones 8.1 y 8.3 y en la comparación de la sección 8.4.
     """
     n = len(tiempos[0])
     return Piezas(lambda s: sin_secuenciar(s, n),

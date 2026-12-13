@@ -59,8 +59,8 @@ def main() -> None:
         filas, alineacion="@{}cccc@{\\qquad}" + "c" * n + "@{}",
         fuente=FUENTE,
         encabezado_superior=(
-            rf" & & & & \multicolumn{{{n}}}{{c}}{{Preparación antes"
-            rf" del trabajo}} \\ \cmidrule(l){{5-{4 + n}}}"))
+            rf" & & & & \multicolumn{{{n}}}{{c}}{{Preparación}}"
+            rf" \\ \cmidrule(l){{5-{4 + n}}}"))
     cifras = {
         "RecMaquinaReferencia": ", ".join(map(str, REFERENCIA)),
         "RecMaquinaValor": f"{tardanza_ponderada(REFERENCIA):g}",

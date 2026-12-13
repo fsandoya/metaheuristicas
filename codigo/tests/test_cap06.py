@@ -15,7 +15,8 @@ from itertools import combinations, permutations
 import pytest
 
 from cap02.experimento_arbol_tsp import ciclo_del_arbol
-from cap06 import experimento
+from cap04.datos import ciudades_ecuador
+from cap06 import experimento, figuras_ejemplos
 from cap06.ejemplo_ciudades import emparejamientos
 from mh.arboles import prim
 from mh.contenedores import (
@@ -422,7 +423,7 @@ def test_ahorros_en_los_diez_clientes():
         2 * inst.distancias[0][4])
 
 
-def test_neh_en_los_cinco_pedidos():
+def test_neh_en_los_cinco_trabajos():
     p = leer_flowshop_simple(INSTANCIAS / "libro"
                              / "fssp5x5_libro.txt").tiempos
     secuencia = neh(p)
@@ -486,3 +487,44 @@ def test_experimento_tabla_y_cifras():
     arbol2 = ruta.read_text(encoding="utf-8")
     doble = datos[("bays29", "arbol")][0]
     assert f"bays29 & 29 & 1557 & 2020 & {doble}" in arbol2
+
+
+def test_estados_de_la_figura_de_la_insercion():
+    """Figura 6.2: tras k pasos, el ciclo parcial tiene k + 1
+    ciudades y mide la suma de los aumentos; el último estado es el
+    ciclo de la heurística, y los pasos llenan los paneles."""
+    fe = figuras_ejemplos
+    _, _, c = ciudades_ecuador()
+    traza = []
+    ciclo = insercion(c, "lejana", fe.INICIO, traza=traza)
+    estados = fe.estados_insercion(traza, fe.INICIO)
+    assert estados[0] == set() and len(estados) == len(traza) + 1
+    largo = 0
+    for k, aristas in enumerate(estados[1:], start=1):
+        largo += traza[k - 1][3]
+        assert len({v for e in aristas for v in e}) == k + 1
+        # con dos ciudades, el ciclo recorre dos veces la misma arista
+        veces = 2 if k == 1 else 1
+        assert len(aristas) == (1 if k == 1 else k + 1)
+        assert veces * sum(c[a][b] for a, b in aristas) == largo
+    assert estados[-1] == {fe.arista(ciclo[k - 1], ciclo[k])
+                           for k in range(len(ciclo))}
+    assert largo == longitud_ciclo(ciclo, c)
+    assert len(traza) % fe.PASOS_POR_PANEL == 0
+
+
+def test_rutas_de_la_figura_del_ahorro():
+    """Figura 6.4(c): cuando la heurística de ahorros revisa el par
+    rechazado, las rutas reparten a todos los clientes, y el primero
+    del par está en medio de la suya."""
+    fe = figuras_ejemplos
+    inst = leer_cvrplib(fe.RUTA, tipo_distancia="REAL")
+    i, j = fe.PAR_RECHAZADO
+    rutas = fe.rutas_al_revisar(inst, (i, j))
+    assert sorted(v for r in rutas for v in r) == list(
+        range(1, inst.num_clientes + 1))
+    assert es_factible(rutas, inst)
+    ruta_i = next(r for r in rutas if i in r)
+    assert i not in (ruta_i[0], ruta_i[-1]) and j not in ruta_i
+    with pytest.raises(ValueError):
+        fe.rutas_al_revisar(inst, (i, i))

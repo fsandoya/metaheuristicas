@@ -21,7 +21,7 @@ from cap09.ejemplo_lns import optimo_local_vnd
 from cap09.experimento import leer
 from cap15 import ejemplo_particion as ej
 from cap15 import empaquetamiento as em
-from cap15 import experimento
+from cap15 import experimento, figura_particion
 from mh import contenedores as co
 from mh.matheuristica import (
     alns_particion,
@@ -368,3 +368,21 @@ def test_lo_que_dice_el_texto_del_experimento():
     # menos de 65 clientes en todas las instancias
     assert max(experimento.tamano(n)[0] for n in experimento.NOMBRES) \
         <= 65
+
+
+def test_rutas_de_la_figura_de_la_particion():
+    """Figura 15.1: la partición toma una ruta de cada solución, con
+    el trazo de la suya, y mejora a las tres sin llegar al óptimo."""
+    fp = figura_particion
+    inst = instancia_libro()
+    d = inst.distancias.tolist()
+    _, optimo, _ = cvrp_exacto(inst)
+    soluciones = ej.tres_soluciones(inst, optimo)
+    elegidas, origen = fp.rutas_elegidas(inst, soluciones)
+    assert sorted(origen.values()) == sorted(soluciones) == list("ABC")
+    assert set(fp.TRAZOS) == set(soluciones)
+    assert len(set(fp.TRAZOS.values())) == len(fp.TRAZOS)
+    assert es_factible(elegidas, inst)
+    costo = costo_solucion(elegidas, d)
+    assert optimo < costo < min(costo_solucion(x, d)
+                                for x in soluciones.values())

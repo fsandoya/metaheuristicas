@@ -30,7 +30,8 @@ def permutacion(semilla: int) -> list[int]:
 
 
 def informe() -> list[str]:
-    """Líneas de la salida: la semilla 1 dos veces y la semilla 2."""
+    """Líneas de la salida: dos_ciclos con las semillas 1, 1 y 2, y
+    permutacion con la 1."""
     return [
         f"dos_ciclos(1):  {dos_ciclos(1)}",
         f"dos_ciclos(1):  {dos_ciclos(1)}",

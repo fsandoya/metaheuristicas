@@ -275,9 +275,9 @@ def genetico_estable(
         apt_hijo = aptitud(hijo)
         peor = min(range(mu), key=apt.__getitem__)  # línea 6
         if apt_hijo > apt[peor] and apt_hijo not in apt:  # línea 7
-            pob[peor], apt[peor] = hijo, apt_hijo
+            pob[peor], apt[peor] = hijo, apt_hijo  # línea 8
             if historia is not None:
                 historia.append((k, max(apt), statistics.fmean(apt)))
     campeon = max(range(mu), key=apt.__getitem__)
-    return pob[campeon], apt[campeon]  # línea 8
+    return pob[campeon], apt[campeon]  # línea 9
 # [estable_fin]

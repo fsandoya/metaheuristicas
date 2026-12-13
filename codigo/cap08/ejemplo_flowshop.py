@@ -15,7 +15,7 @@ Con la instancia 5 × 5 de la 2.ª edición
 Con ta011 a ta020 de Taillard calcula el gap promedio de la
 construcción de la 2.ª edición con α = 0, de 100 secuencias al azar,
 de la construcción por inserción con α = 0 y de NEH, y el tiempo
-total medio de los primeros y de los últimos pedidos que inserta la
+total medio de los primeros y de los últimos trabajos que inserta la
 construcción por inserción. Escribe las cifras que cita el texto en
 tablas/cap08/flowshop_cifras.tex.
 Uso, desde la carpeta codigo/:  python -m cap08.ejemplo_flowshop
@@ -55,7 +55,8 @@ ALFA_TRAZA = 0.5
 ALFAS = (0.0, 0.25, 0.5, 0.75, 1.0)
 SEMILLA_AZAR = 1
 SECUENCIAS_AZAR = 100
-EXTREMOS = 5  # primeros y últimos pedidos insertados (sección 8.4)
+ALFA_CASI_UNO = 0.999999  # para la sección 8.3
+EXTREMOS = 5  # primeros y últimos trabajos insertados (sección 8.4)
 NOMBRES = [f"ta{k:03d}" for k in range(11, 21)]
 FUENTE = (f"cap08/ejemplo_flowshop.py (traza con la semilla "
           f"{SEMILLA_TRAZA}; {SECUENCIAS_AZAR} secuencias al azar con la "
@@ -110,7 +111,7 @@ def tabla_descenso(p, secuencia) -> tuple[list[int], Registro]:
     assert actual == final
     escribir_tabla_latex(
         carpeta_tablas(8) / "descenso.tex",
-        ["Paso", "Pedido", "De", "A", "Secuencia", r"\(\Cmax\)",
+        ["Paso", "Trabajo", "De", "A", "Secuencia", r"\(\Cmax\)",
          "Evaluaciones"], filas,
         alineacion="@{}cccclrr@{}", fuente=FUENTE)
     return final, registro
@@ -136,6 +137,12 @@ def tabla_distribucion(p, optimo: int) -> dict:
                    f"Dist{nombre}Optima": p_optima,
                    f"Dist{nombre}Media": media,
                    f"Dist{nombre}Local": p_local}
+    # Con cualquier α < 1 la construcción nunca da una secuencia
+    # óptima (sección 8.3): la LRC crece con α, y con ALFA_CASI_UNO
+    # solo deja fuera a los candidatos de mayor g, que es entero.
+    casi_uno = distribucion_construccion(
+        [], piezas_al_final(p), lambda g: lrc_valor(g, ALFA_CASI_UNO))
+    assert all(makespan(s, p) > optimo for s in casi_uno)
     escribir_tabla_latex(
         carpeta_tablas(8) / "distribucion.tex",
         [r"\(\alpha\)", "Secuencias", r"\(P(\text{óptima})\)",
@@ -167,7 +174,7 @@ def tabla_taillard() -> dict:
         # construcción usa su propio generador, con la semilla 0.
         traza: list = []
         insercion = construir_insertando(p, 0, crear_generador(0), traza)
-        # tiempo total de los pedidos en el orden en que se insertan
+        # tiempo total de los trabajos en el orden en que se insertan
         totales = [sum(fila[e] for fila in p) for *_, e in traza]
         extremos["primeros"].append(statistics.fmean(totales[:EXTREMOS]))
         extremos["ultimos"].append(statistics.fmean(totales[-EXTREMOS:]))

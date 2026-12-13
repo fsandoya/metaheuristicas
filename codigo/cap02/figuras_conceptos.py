@@ -29,7 +29,6 @@ from mh.grafos import (
     grado_entrada,
     leer_red,
     matriz_costos,
-    matriz_incidencia,
     num_aristas,
 )
 from mh.graficos import (
@@ -149,8 +148,8 @@ def arborescencia(
 
 
 def escribir_representaciones() -> Red:
-    """Dibujo, matriz de costos, matriz de incidencia y listas de
-    adyacencia de la red red4_cap02."""
+    """Dibujo, matriz de costos y listas de adyacencia de la red
+    red4_cap02."""
     red = leer_red(LIBRO / "red4_cap02.red")
     estilo_libro()
     figura, (ejes,) = crear_paneles(1, ancho_relativo=0.38,
@@ -166,15 +165,6 @@ def escribir_representaciones() -> Red:
     escribir_tabla_latex(carpeta_tablas(2) / "red4_costos.tex",
                          ["", *numeros], filas,
                          alineacion="c|" + "c" * red.n, fuente=FUENTE)
-    b = matriz_incidencia(red)
-    columnas = [f"({i + 1},{j + 1})" for i, j, _ in aristas(red)]
-    # En modo matemático, para que -1 lleve el signo menos y no un guion.
-    filas = [[numeros[i], *(rf"\({int(v)}\)" for v in b[i])]
-             for i in range(red.n)]
-    escribir_tabla_latex(carpeta_tablas(2) / "red4_incidencia.tex",
-                         ["", *columnas], filas,
-                         alineacion="c|" + "r" * len(columnas),
-                         fuente=FUENTE)
     filas = [[numeros[i], ", ".join(f"{j + 1} ({c})"
                                     for j, c in red.ady[i].items())
               or "--"] for i in range(red.n)]

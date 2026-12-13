@@ -7,10 +7,11 @@ Quito, Quevedo, ... Genera:
 - tablas/cap09/traza_ils.tex: una iteración de la ILS a mano: el
   doble puente con los cortes CORTES y el descenso 2-opt con primera
   mejora que le sigue;
-- tablas/cap09/ils_cifras.tex: las cifras que cita el texto: a qué
-  óptimo local lleva cada uno de los C(9, 4) = 126 dobles puentes, y
-  en qué iteración llega al óptimo una ILS con la semilla SEMILLA.
+- tablas/cap09/ils_cifras.tex: las cifras que cita el texto, entre
+  ellas a qué óptimo local lleva cada uno de los C(9, 4) = 126 dobles
+  puentes.
 
+No usa aleatoriedad: recorre todos los dobles puentes.
 Uso, desde la carpeta codigo/:  python -m cap09.ejemplo_ils
 """
 
@@ -20,25 +21,21 @@ from collections import Counter
 from itertools import combinations
 
 from cap04.datos import ciudades_ecuador
-from cap07.ejemplo_ciudades import filas_traza, texto_aristas
-from mh.aleatorio import crear_generador
+from cap07.ejemplo_ciudades import celda_aristas, filas_traza
 from mh.busqueda_local import Registro, descenso, es_optimo_local
 from mh.experimentos import escribir_cifras_latex, escribir_tabla_latex
 from mh.rutas import carpeta_tablas
-from mh.trayectorias import aceptar_mejor, ils, por_iteraciones
 from mh.tsp import (
     doble_puente,
-    doble_puente_aleatorio,
     held_karp,
     insercion,
     longitud_ciclo,
     vecindad_2opt,
 )
 
+# índices de Python (desde 0); el texto cuenta las posiciones desde 1
 CORTES = (0, 2, 4, 6)  # tramos de 2, 2, 2 y 3 ciudades
-SEMILLA = 1
-ITERACIONES = 10
-FUENTE = f"cap09/ejemplo_ils.py (ILS con la semilla {SEMILLA})"
+FUENTE = "cap09/ejemplo_ils.py (sin aleatoriedad)"
 
 
 def ciclo_inicial(c) -> list[int]:
@@ -51,6 +48,12 @@ def ciclo_inicial(c) -> list[int]:
 def texto_ciclo(t, nombres) -> str:
     """Quito-Quevedo-...-Quito, como en el capítulo 6."""
     return "-".join(nombres[i] for i in [*t, t[0]])
+
+
+def enumerar(numeros) -> str:
+    """1, 3, 5 y 7."""
+    textos = [str(k) for k in numeros]
+    return ", ".join(textos[:-1]) + " y " + textos[-1]
 
 
 def aristas_en_orden(t) -> list[tuple[int, int]]:
@@ -77,22 +80,22 @@ def traza(t, c, nombres) -> dict[str, object]:
     registro = Registro()
     z, largo_z = descenso(y, largo_y, vecindad_2opt(c), "primera",
                           registro)
-    filas = [["DP", texto_aristas(salen, nombres),
-              texto_aristas(entran, nombres),
+    # una arista por renglón, como en la Tabla 7.2
+    filas = [["DP", celda_aristas(salen, nombres),
+              celda_aristas(entran, nombres),
               rf"\({largo_y - largo_t}\)", largo_y, "--"]]
-    filas += filas_traza(y, registro, nombres)
-    columna = r">{\raggedright\arraybackslash}p{2.85cm}"
+    filas += filas_traza(y, registro, nombres, celda_aristas)
     escribir_tabla_latex(
         carpeta_tablas(9) / "traza_ils.tex",
         ["Paso", "Salen", "Entran", r"\(\Delta f\)", "Longitud",
          "Evaluaciones"], filas,
-        alineacion=f"@{{}}c{columna}{columna}rrr@{{}}",
+        alineacion="@{}cllrrr@{}",
         fuente=FUENTE)
     a, b, c_, d = CORTES
     tramos = {"A": t[a:b], "B": t[b:c_], "C": t[c_:d], "D": t[d:] + t[:a]}
-    posiciones = [str(k + 1) for k in CORTES]
     return {
-        "IlCortes": ", ".join(posiciones[:-1]) + " y " + posiciones[-1],
+        "IlCortes": enumerar(k + 1 for k in CORTES),
+        "IlCortesIndices": enumerar(CORTES),
         **{f"IlTramo{letra}": "--".join(nombres[i] for i in tramo)
            for letra, tramo in tramos.items()},
         "IlPerturbado": texto_ciclo(y, nombres),
@@ -115,17 +118,6 @@ def todos_los_dobles_puentes(t, c) -> tuple[Counter, Counter]:
         cambios[len(salen)] += 1
         destinos[descenso(y, longitud_ciclo(y, c), vecindad)[1]] += 1
     return destinos, cambios
-
-
-def corrida_ils(t, c) -> list[tuple]:
-    """ILS que acepta si no empeora; devuelve su historia."""
-    vecindad = vecindad_2opt(c)
-    historia: list = []
-    ils(t, lambda x: longitud_ciclo(x, c),
-        lambda x, f: descenso(x, f, vecindad),
-        doble_puente_aleatorio, aceptar_mejor,
-        por_iteraciones(ITERACIONES), crear_generador(SEMILLA), historia)
-    return historia
 
 
 def main() -> None:
@@ -151,11 +143,6 @@ def main() -> None:
         "IlAlInicial": destinos[longitud_ciclo(t, c)],
         "IlP": destinos[optimo] / total,
     })
-    historia = corrida_ils(t, c)
-    llegada = next(k for k, (nuevo, _) in enumerate(historia, start=1)
-                   if nuevo == optimo)
-    cifras.update({"IlSemilla": SEMILLA, "IlLlegada": llegada,
-                   "IlHistoria": ", ".join(str(h[0]) for h in historia)})
     # macros \cifraTr...: el prefijo evita choques con otros capítulos
     cifras = {f"Tr{clave}": v for clave, v in cifras.items()}
     escribir_cifras_latex(carpeta_tablas(9) / "ils_cifras.tex", cifras,

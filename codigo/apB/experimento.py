@@ -1,5 +1,5 @@
-"""HgExperimento B.1: el modelo DFJ con HiGHS en las diez instancias de
-TSPLIB del libro (sección B.2).
+"""Experimento del apéndice B: el modelo DFJ con HiGHS en las diez
+instancias de TSPLIB del libro (sección B.2, Tabla B.1 y Figura B.1).
 
 Para cada instancia (las del capítulo 2, de bays29 a lin318):
 
@@ -108,7 +108,7 @@ def deficit(cota: str | float, f: dict) -> float:
 
 
 def escribir_tabla(filas: list[dict]) -> None:
-    """Tabla del Experimento B.1: el DFJ por rondas y las dos cotas. La
+    """Tabla B.1: el DFJ por rondas y las dos cotas. La
     columna del óptimo da el valor que demostró tsp_dfj o, si no
     terminó, la cota alcanzada."""
     tabla = []
@@ -174,7 +174,7 @@ def segmentos(grafo, puntos) -> list:
 
 
 def figura_subciclos() -> int:
-    """Figura B.x: la primera ronda del Algoritmo B.1 en kroA100 (solo
+    """Figura B.1: la primera ronda del Algoritmo B.1 en kroA100 (solo
     las restricciones de grado) y el ciclo óptimo. Devuelve el número
     de subciclos de la primera ronda."""
     inst = leer_tsplib(TSPLIB / f"{FIGURA}.tsp")

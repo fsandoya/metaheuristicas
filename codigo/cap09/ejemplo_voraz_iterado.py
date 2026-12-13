@@ -1,14 +1,14 @@
-"""Voraz iterado con los cinco pedidos (sección 9.2).
+"""Voraz iterado con los cinco trabajos (sección 9.2).
 
 Con la instancia 5 × 5 de la 2.ª edición
 (instancias/libro/fssp5x5_libro.txt), desde la secuencia 3-2-4-5-1 de
 la voraz del capítulo 8 (makespan 51), genera:
 
 - tablas/cap09/traza_voraz_iterado.tex: la reconstrucción después de
-  quitar los pedidos QUITADOS, en ese orden, con el makespan de cada
+  quitar los trabajos QUITADOS, en ese orden, con el makespan de cada
   posición de inserción;
 - tablas/cap09/voraz_iterado_cifras.tex: las cifras que cita el texto:
-  el resultado de las 20 destrucciones ordenadas de dos pedidos, con y
+  el resultado de las 20 destrucciones ordenadas de dos trabajos, con y
   sin la búsqueda local por inserción, y la temperatura de Ruiz y
   Stützle (2007) en esta instancia y, en promedio, en ta011 a ta020.
 
@@ -34,7 +34,7 @@ from mh.instancias import instancia_taillard, leer_flowshop_simple
 from mh.rutas import INSTANCIAS, carpeta_tablas
 
 INICIAL = [2, 1, 3, 4, 0]  # 3-2-4-5-1, la voraz de la sección 8.1
-QUITADOS = (0, 3)  # se quitan el pedido 1 y luego el 4
+QUITADOS = (0, 3)  # se quitan el trabajo 1 y luego el 4
 D = 2
 PEOR = 2  # una secuencia PEOR unidades más larga (aceptación)
 TAILLARD = [f"ta{k:03d}" for k in range(11, 21)]  # las del capítulo 8
@@ -43,12 +43,12 @@ FUENTE = "cap09/ejemplo_voraz_iterado.py (sin aleatoriedad)"
 
 
 def texto(secuencia) -> str:
-    """3-2-4-5-1: los pedidos se numeran desde 1 en el texto."""
+    """3-2-4-5-1: los trabajos se numeran desde 1 en el texto."""
     return "-".join(str(j + 1) for j in secuencia)
 
 
 def reinserciones(parcial, quitados, p) -> list[tuple]:
-    """Para cada pedido reinsertado: el pedido, el makespan con él en
+    """Para cada trabajo reinsertado: el trabajo, el makespan con él en
     cada posición, la posición elegida y la secuencia que queda."""
     pasos, secuencia = [], list(parcial)
     for j in quitados:
@@ -61,7 +61,7 @@ def reinserciones(parcial, quitados, p) -> list[tuple]:
 
 
 def filas_reconstruccion(parcial, quitados, p) -> list[list]:
-    """Una fila por pedido reinsertado; en negrita, la posición
+    """Una fila por trabajo reinsertado; en negrita, la posición
     elegida."""
     quitar = " y ".join(str(j + 1) for j in quitados)
     filas = [["--", f"se quitan {quitar}", texto(parcial),
@@ -76,7 +76,7 @@ def filas_reconstruccion(parcial, quitados, p) -> list[list]:
 
 def todas_las_destrucciones(p) -> tuple[Counter, Counter]:
     """Makespan tras reconstruir, sin y con búsqueda local, para cada
-    destrucción ordenada de D pedidos."""
+    destrucción ordenada de D trabajos."""
     vecindad = vecindad_insercion(p)
     sin_busqueda, con_busqueda = Counter(), Counter()
     for quitados in permutations(INICIAL, D):
@@ -115,7 +115,7 @@ def main() -> None:
     final, valor_final = reconstruir(parcial, QUITADOS, p)
     escribir_tabla_latex(
         carpeta_tablas(9) / "traza_voraz_iterado.tex",
-        ["Pedido", r"\emph{Makespan} en cada posición",
+        ["Trabajo", r"\emph{Makespan} en cada posición",
          "Secuencia", r"\(\Cmax\)"],
         filas_reconstruccion(parcial, QUITADOS, p),
         alineacion="@{}clcr@{}", fuente=FUENTE)

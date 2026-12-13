@@ -32,8 +32,9 @@ partir de esos archivos, escribe:
   instancia y (b) el gap promedio de cada método según las distancias
   calculadas.
 
-Uso, desde la carpeta codigo/ (unos minutos con 6 procesos; los
-resultados no dependen del número de procesos):
+Uso, desde la carpeta codigo/ (unos 25 minutos con 6 procesos en el
+equipo en que se preparó el libro; los resultados no dependen del
+número de procesos):
 python -m cap14.experimento
 Con --solo-tablas no corre nada; con --procesos P usa P procesos.
 """

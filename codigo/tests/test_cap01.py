@@ -7,9 +7,10 @@ from math import factorial
 
 import pytest
 
-from cap01 import ejemplo_tsp5, explosion
+from cap01 import ejemplo_tsp5, explosion, figura_linea_tiempo
 from cap01.busqueda import busqueda_local_estocastica
 from cap01.experimento import leer_mejores_conocidos
+from conftest import CODIGO, SOLO_CON_LIBRO
 from mh.aleatorio import crear_generador
 from mh.instancias import leer_tsplib
 from mh.tsp import (
@@ -179,3 +180,34 @@ def test_formatos_de_la_tabla_de_explosion():
 
 def test_optimo_de_eil51_en_bestsolutions():
     assert leer_mejores_conocidos()["eil51"] == 426
+
+
+def test_linea_de_tiempo_ordena_periodos_e_hitos():
+    """Figura 1.2: los periodos cubren el eje sin huecos; cada hito
+    cae antes de HOY, y los métodos de población (capítulos 12 a 15)
+    van debajo del eje."""
+    lt = figura_linea_tiempo
+    assert lt.PERIODOS[0][1] == lt.INICIO
+    assert lt.PERIODOS[-1][2] == lt.FIN
+    assert all(a[2] == b[1]
+               for a, b in zip(lt.PERIODOS, lt.PERIODOS[1:]))
+    anios = [hito[0] for hito in lt.HITOS]
+    assert len(set(anios)) == len(anios)
+    for anio, _, capitulo, altura, lado in lt.HITOS:
+        assert lt.INICIO < anio <= lt.HOY
+        assert 7 <= capitulo <= 15
+        assert -lt.ALTO_ABAJO < altura < lt.ALTO_ARRIBA
+        assert (altura < 0) == (capitulo >= 12)
+        assert lado in ("left", "right")
+
+
+@SOLO_CON_LIBRO
+def test_linea_de_tiempo_usa_los_anios_del_texto():
+    """Los años y los nombres de los periodos de la Figura 1.2 son
+    los de la sección 1.4."""
+    ruta = CODIGO.parent / "capitulos" / "cap01" / "sec01_4_historia.tex"
+    texto = " ".join(ruta.read_text(encoding="utf-8").split())
+    for anio, *_ in figura_linea_tiempo.HITOS:
+        assert str(anio) in texto, anio
+    for nombre, *_ in figura_linea_tiempo.PERIODOS:
+        assert rf"\textbf{{{nombre}}}" in texto, nombre

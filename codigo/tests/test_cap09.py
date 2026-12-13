@@ -20,7 +20,8 @@ from collections import Counter
 import pytest
 
 from cap04.datos import ciudades_ecuador
-from cap09 import experimento
+from cap09 import experimento, figura_lns
+from cap09.ejemplo_lns import QUITADOS
 from cap09.ejemplo_vns import inicio, sacudidas
 from mh.busqueda_local import descenso
 from mh.flowshop import (
@@ -240,7 +241,7 @@ def test_reconstruir_desde_cero_es_neh(p5):
     assert valor == makespan(secuencia, p5)
 
 
-def test_reconstruccion_de_los_cinco_pedidos(p5):
+def test_reconstruccion_de_los_cinco_trabajos(p5):
     """Las 20 destrucciones ordenadas de d = 2 desde 3-2-4-5-1."""
     inicial = [2, 1, 3, 4, 0]
     assert makespan(inicial, p5) == 51
@@ -557,3 +558,18 @@ def test_corrida_cuenta_las_evaluaciones(monkeypatch):
         assert valor == c.mejoras[-1][1], metodo
         assert all(a[0] < b[0] and a[1] > b[1]
                    for a, b in zip(c.mejoras, c.mejoras[1:])), metodo
+
+
+def test_soluciones_de_la_figura_de_destruir_y_reparar(vrp10):
+    """Figura 9.2: los cuatro mapas son las soluciones del
+    Ejemplo 9.4, con los costos que da el texto."""
+    d = vrp10.distancias.tolist()
+    rotulos, soluciones = zip(*figura_lns.soluciones_del_ejemplo())
+    local, parcial, voraz, arrep = soluciones
+    assert sorted(map(list, local)) == sorted(RUTAS_VND)
+    assert sorted(v for r in parcial for v in r) == [
+        v for v in range(1, 11) if v not in QUITADOS]
+    assert es_factible(voraz, vrp10) and es_factible(arrep, vrp10)
+    assert [round(costo_solucion(x, d), 1) for x in soluciones] == [
+        216.4, 155.6, 225.8, 209.1]
+    assert rotulos[1] == "(b) Sin 3, 7 y 10"

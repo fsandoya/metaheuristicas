@@ -30,7 +30,6 @@ def num_franjas(franja: Sequence[int]) -> int:
     return len(set(franja))
 
 
-# [proximidad_ini]
 def costo_proximidad(
     franja: Sequence[int], conflictos: Matriz, num_estudiantes: int
 ) -> float:
@@ -42,7 +41,6 @@ def costo_proximidad(
         separacion = abs(franja[i] - franja[k])
         total += conflictos[i][k] * PESOS_CARTER.get(separacion, 0)
     return total / num_estudiantes
-# [proximidad_fin]
 
 
 def coloreo_exacto(conflictos: Matriz) -> list[int]:

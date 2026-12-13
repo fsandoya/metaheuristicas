@@ -8,8 +8,6 @@ local del 2-opt. Genera:
   empeoramientos de los vecinos del ciclo;
 - tablas/cap10/traza.tex: las primeras propuestas de una corrida con
   la semilla SEMILLA;
-- figuras/cap10/perfil_ciudades.pdf: el perfil de búsqueda de esa
-  corrida;
 - tablas/cap10/ciudades_cifras.tex: las cifras que cita el texto,
   entre ellas en cuántas de CORRIDAS corridas se llega al óptimo.
 
@@ -19,7 +17,6 @@ Uso, desde la carpeta codigo/:  python -m cap10.ejemplo_ciudades
 from __future__ import annotations
 
 import statistics
-from itertools import accumulate
 
 from cap04.datos import ciudades_ecuador
 from cap07.ejemplo_ciudades import texto_aristas
@@ -141,36 +138,6 @@ def escribir_ejercicio(traza: list, valores: list[int]) -> dict:
             "EjTrazaMejor": min(valores[:desde - 1])}
 
 
-def dibujar_perfil(traza: list, valores: list[int], inicial: int) -> None:
-    """Perfil de búsqueda de la corrida de la tabla: longitud del
-    ciclo actual y del mejor después de cada propuesta, y temperatura
-    (en gris, eje de la derecha)."""
-    estilo_libro()
-    figura, ejes = crear_figura(0.9, 0.5)
-    actual = [inicial, *valores]
-    mejor = list(accumulate(actual, min))
-    propuestas = range(len(actual))
-    derecha = ejes.twinx()
-    derecha.step(propuestas[1:], [fila[0] for fila in traza], "-",
-                 where="pre", color="0.6", linewidth=0.8)
-    derecha.set_ylim(0, 1.6 * T_CERO)
-    derecha.set_ylabel("Temperatura", color="0.4")
-    derecha.tick_params(axis="y", colors="0.4")
-    derecha.spines["right"].set_visible(True)
-    derecha.spines["right"].set_color("0.6")
-    ejes.step(propuestas, actual, "-", where="post", color="black",
-              linewidth=0.6, label="Ciclo actual")
-    ejes.step(propuestas, mejor, "--", where="post", color="black",
-              linewidth=1.0, label="Mejor ciclo")
-    ejes.set_zorder(derecha.get_zorder() + 1)
-    ejes.patch.set_visible(False)
-    ejes.set_xlim(0, len(valores))
-    ejes.set_xlabel("Propuestas")
-    ejes.set_ylabel("Longitud (km)")
-    ejes.legend(frameon=False, loc="upper right")
-    guardar_figura(figura, carpeta_figuras(10) / "perfil_ciudades.pdf")
-
-
 def mejoras(valores: list[int], inicial: int) -> list[tuple[int, int]]:
     """(propuesta, valor) cada vez que mejora el mejor valor."""
     hitos, mejor = [], inicial
@@ -201,7 +168,8 @@ def cifras_de_la_traza(traza, valores, propuestos, nombres) -> dict:
 
 
 def cifras_del_perfil(traza, valores, optimo: int) -> dict:
-    """Lo que el texto lee en el perfil de la corrida de la tabla."""
+    """Lo que el texto cuenta del perfil de búsqueda de la corrida de
+    la tabla."""
     subidas = [k for k, fila in enumerate(traza, start=1)
                if fila[2] > 0 and fila[4] < fila[3]]
     mitad = len(traza) // 2
@@ -261,9 +229,8 @@ def main() -> None:
     mejor, traza, propuestos = corrida(t, c, SEMILLA)
     valores = actuales(traza, inicial)
     escribir_traza(traza, valores)
-    dibujar_perfil(traza, valores, inicial)
     datos = cifras_de_la_traza(traza, valores, propuestos, nombres)
-    datos["TrazaMaximo"] = max(valores)
+    datos["TrazaMaximo"] = max(valores[:FILAS])
     datos["TrazaFinal"] = valores[-1]
     hitos = mejoras(valores, inicial)
     textos = [f"{valor} en la {k}" for k, valor in hitos]

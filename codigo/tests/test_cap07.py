@@ -22,6 +22,7 @@ from cap07.ejemplo_tsplib import (
     etapas,
     se_cruzan,
 )
+from cap07.figura_movimientos_vrp import MOVIMIENTOS, arcos
 from mh.busqueda_local import (
     Registro,
     Vecindad,
@@ -90,11 +91,14 @@ from mh.tsp import (
 from mh.vrp import (
     barrido,
     costo_solucion,
+    cruzar_colas,
     es_factible,
+    intercambiar_clientes,
     movimientos_2opt_estrella,
     movimientos_2opt_ruta,
     movimientos_intercambio as movimientos_intercambio_vrp,
     movimientos_reubicacion,
+    reubicar,
     vecindades_cvrp,
 )
 
@@ -605,3 +609,31 @@ def test_tableros_al_azar_son_validos_y_reproducibles():
         assert all(1 <= f <= 8 and 1 <= c <= 8 for f, c in a)
     columnas = [c for _, c in tablero_por_columnas(random.Random(3), 8)]
     assert columnas == list(range(1, 9))
+
+
+def test_los_esquemas_son_los_movimientos_de_mh_vrp():
+    """Figura 7.4: cada esquema es el movimiento de ``mh.vrp`` con
+    las letras de su fórmula, y quita y agrega los arcos que dice el
+    texto de la sección 7.5."""
+    aplicar = [(reubicar, (0, 1, 1, 1)),
+               (intercambiar_clientes, (0, 1, 1, 1)),
+               (cruzar_colas, (0, 2, 1, 2))]
+    cambios = [
+        ({("a", "v"), ("v", "b"), ("u", "w")},
+         {("a", "b"), ("u", "v"), ("v", "w")}),
+        ({("a", "v"), ("v", "b"), ("u", "w"), ("w", "z")},
+         {("a", "w"), ("w", "b"), ("u", "v"), ("v", "z")}),
+        ({("a", "b"), ("u", "w")}, {("a", "w"), ("u", "b")}),
+    ]
+    assert len(MOVIMIENTOS) == len(aplicar)
+    for esquema, (mover, movimiento), (quita, agrega) in zip(
+            MOVIMIENTOS, aplicar, cambios):
+        _, posiciones, rotulos, antes, despues = esquema
+        assert mover(antes, movimiento) == despues
+        viejos, nuevos = arcos(antes), arcos(despues)
+        assert viejos - nuevos == quita and nuevos - viejos == agrega
+        clientes = {c for ruta in antes for c in ruta}
+        assert set(posiciones) == clientes
+        # solo llevan letra los clientes de la fórmula
+        assert set(rotulos) == {c for c in clientes
+                                if not c.startswith(".")}

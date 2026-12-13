@@ -341,7 +341,6 @@ def leer_taillard(ruta: str | Path) -> list[InstanciaFlowShop]:
     return instancias
 
 
-# [taillard_ini]
 def unif_taillard(semilla: int, bajo: int, alto: int) -> tuple[int, int]:
     """Generador de Taillard (1993): devuelve (nueva semilla, número).
 
@@ -373,7 +372,6 @@ def generar_taillard(
             fila.append(p)
         tiempos.append(fila)
     return tiempos
-# [taillard_fin]
 
 
 def instancia_taillard(nombre: str,

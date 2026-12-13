@@ -73,7 +73,8 @@ def traza(x, c, nombres) -> list[list]:
         mejora = -valor > diversidad(actual, c)
         decision = (r"mejora: \(k \gets 1\)" if mejora
                     else rf"no mejora: \(k \gets {k + 1}\)")
-        sacudida = f"{lista('sale', salen)}; {lista('entra', entran)}"
+        # coma dentro de la sacudida; el punto y coma separa los pasos
+        sacudida = f"{lista('sale', salen)}, {lista('entra', entran)}"
         filas.append([k, sacudida,
                       diversidad(y, c), pasos, -valor, decision])
         if mejora:

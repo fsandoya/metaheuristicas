@@ -14,8 +14,10 @@ las 10 instancias de TSPLIB del libro, arma el ciclo con el orden de
 la búsqueda en profundidad desde la ciudad 1 (Algoritmo 2.2) y compara
 con el óptimo publicado en bestSolutions.txt. No hay aleatoriedad.
 
-Escribe tablas/cap02/arbol_tsp.tex, tablas/cap02/arbol_tsp_cifras.tex
-y figuras/cap02/arbol_tsp.pdf. Uso, desde la carpeta codigo/:
+Escribe tablas/cap02/arbol_tsp.tex (el libro no la muestra: el texto
+da su resumen, y una prueba del capítulo 6 la compara con la tabla de
+ese capítulo), tablas/cap02/arbol_tsp_cifras.tex y
+figuras/cap02/arbol_tsp.pdf. Uso, desde la carpeta codigo/:
 python -m cap02.experimento_arbol_tsp
 """
 
@@ -49,13 +51,11 @@ def red_completa(distancias: np.ndarray) -> Red:
     return crear_red(n, lista)
 
 
-# [ciclo_arbol_ini]
 def ciclo_del_arbol(n: int, arbol: list) -> list[int]:
     """Ciclo que visita las ciudades en el orden de la búsqueda en
     profundidad del árbol desde la ciudad 0 (recorrido en preorden)."""
     orden, _ = dfs(crear_red(n, arbol), 0)
     return orden
-# [ciclo_arbol_fin]
 
 
 def analizar(nombre: str, optimos: dict[str, int]) -> dict[str, object]:

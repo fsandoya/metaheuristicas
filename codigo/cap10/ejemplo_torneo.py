@@ -225,8 +225,7 @@ def ejemplo_seis() -> dict:
         p = probabilidad_de_aceptar(delta, TEMPERATURA)
         celdas = sum(1 for a, b in zip(inicio, nueva)
                      for x, y in zip(a, b) if x != y)
-        resumen.append([NOMBRES[tipo], celdas, d, v, rf"\({delta}\)",
-                        f"{p:.2f}"])
+        resumen.append(v)
         cifras |= {
             f"Seis{claves[tipo]}Que": texto_argumentos(
                 tipo, argumentos, SEDES_SEIS),
@@ -251,13 +250,8 @@ def ejemplo_seis() -> dict:
             cifras["SeisParEquCuales"] = lista(
                 [str(r + 1) for r in range(len(inicio[0]))
                  if any(nueva[e][r] != inicio[e][r] for e in cambian)])
-    escribir_tabla_latex(
-        carpeta_tablas(10) / "mov_resumen.tex",
-        ["Movimiento", "Celdas", "Distancia", "Violaciones",
-         r"\(\Delta g\)", r"\(p\)"],
-        resumen, alineacion="@{}lrrrrr@{}", fuente=FUENTE)
     cifras["SeisConViolacion"] = PALABRAS[
-        sum(1 for fila in resumen if fila[3] > 0)]
+        sum(1 for violaciones in resumen if violaciones > 0)]
     todos = {clave(v): distancia_y_violaciones(v, c)
              for tipo in MOVIMIENTOS for v in vecinos(inicio, tipo)}
     todos.pop(clave(inicio), None)

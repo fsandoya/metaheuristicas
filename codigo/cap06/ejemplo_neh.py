@@ -1,13 +1,13 @@
-"""La heurística NEH en los cinco pedidos del capítulo 4 (sección 6.7).
+"""La heurística NEH en los cinco trabajos del capítulo 4 (sección 6.7).
 
-Usa la instancia de cinco pedidos y cinco máquinas del capítulo 4
+Usa la instancia de cinco trabajos y cinco máquinas del capítulo 4
 (instancias/libro/fssp5x5_libro.txt) y genera:
 
 - tablas/cap06/traza_neh.tex: cada inserción, con el makespan parcial
   de cada posición;
 - tablas/cap06/neh_cifras.tex: las cifras que cita el texto.
 
-Los pedidos se numeran desde 1 en el texto. No hay aleatoriedad.
+Los trabajos se numeran desde 1 en el texto. No hay aleatoriedad.
 Uso, desde la carpeta codigo/:  python -m cap06.ejemplo_neh
 """
 
@@ -26,7 +26,7 @@ RUTA = INSTANCIAS / "libro" / "fssp5x5_libro.txt"
 
 
 def secuencia_texto(secuencia: Sequence[int]) -> str:
-    """[2, 1, 0] -> 3-2-1 (pedidos numerados desde 1)."""
+    """[2, 1, 0] -> 3-2-1 (trabajos numerados desde 1)."""
     return "-".join(str(j + 1) for j in secuencia)
 
 
@@ -49,7 +49,7 @@ def main() -> None:
     assert parcial == secuencia
     escribir_tabla_latex(
         carpeta_tablas(6) / "traza_neh.tex",
-        ["Paso", "Pedido", r"\emph{Makespan} en cada posición",
+        ["Paso", "Trabajo", r"\emph{Makespan} en cada posición",
          "Secuencia parcial", r"\(\Cmax\)"], filas,
         alineacion="@{}cclcr@{}", fuente=FUENTE)
     todos = [makespan(s, p) for s in permutations(range(n))]

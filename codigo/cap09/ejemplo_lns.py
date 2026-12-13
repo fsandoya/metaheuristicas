@@ -257,9 +257,13 @@ def main() -> None:
                                     if c == round(optimo, 1)),
         }
     # las que mejoran llegan todas a la solución del arrepentimiento
-    assert min(primera["Voraz"]) == min(primera["Arrep"]) == round(
-        cifras["LnArrep"], 1)
+    mejoran = {c for clave in ("Voraz", "Arrep") for c in primera[clave]
+               if c < round(costo, 1)}
+    assert mejoran == {round(cifras["LnArrep"], 1)}
     cifras |= corridas(rutas, inst, optimo)
+    # el texto dice que las tres llegan al óptimo con todas las semillas
+    assert all(cifras[f"Ln{clave}Llegan"] == len(SEMILLAS)
+               for clave in ("Lns", "Alns", "Fijos"))
     cifras |= {"LnIteraciones": ITERACIONES, "LnSemillas": len(SEMILLAS)}
     # macros \cifraTr...: el prefijo evita choques con otros capítulos
     cifras = {f"Tr{clave}": v for clave, v in cifras.items()}

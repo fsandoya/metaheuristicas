@@ -1,4 +1,4 @@
-# Metaheurísticas: herramientas inteligentes para resolver problemas complejos
+# Metaheurísticas: algoritmos inteligentes y códigos en Python para problemas complejos
 
 Código del libro de **Fernando Sandoya** (ORCID
 [0000-0002-0011-4003](https://orcid.org/0000-0002-0011-4003)),
@@ -65,7 +65,7 @@ Todas las pruebas:
 python -m pytest
 ```
 
-Deben pasar 1778 pruebas. Además, pytest informa unas pocas pruebas
+Deben pasar 1803 pruebas. Además, pytest informa unas pocas pruebas
 saltadas (*skipped*): revisan los archivos LaTeX del libro, que no están
 en este repositorio.
 
@@ -90,8 +90,8 @@ las gasolineras de Guayaquil provienen de OpenStreetMap
 
 ## Cómo citar
 
-Sandoya, F. (2026). *Metaheurísticas: herramientas inteligentes para
-resolver problemas complejos* (3.ª ed.). JB Grupo Editorial.
+Sandoya, F. (2026). *Metaheurísticas: algoritmos inteligentes y códigos
+en Python para problemas complejos* (3.ª ed.). JB Grupo Editorial.
 
 ## Licencia
 

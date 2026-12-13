@@ -22,7 +22,7 @@ import numpy as np
 import pytest
 
 from cap09.experimento import leer
-from cap14 import ejemplos, experimento
+from cap14 import ejemplos, experimento, figura_velocidad
 from mh import armonica as hs
 from mh import enjambre as en
 from mh import hormigas as ho
@@ -548,3 +548,20 @@ def test_el_presupuesto_se_cuenta_en_distancias():
     assert corrida.registro.evaluaciones == experimento.N * experimento.P
     parada = por_evaluaciones(corrida.registro, 2000)
     assert parada(0)
+
+
+def test_terminos_de_la_figura_de_la_velocidad():
+    """Figura 14.1: los tres términos suman la velocidad de
+    ``mover``; la inercia acorta la velocidad anterior, y cada
+    atracción cae dentro de su rectángulo, que pasa de la meta."""
+    fv = figura_velocidad
+    inercia, hacia_b, hacia_g = fv.terminos()
+    nueva_x, nueva_v = en.mover(fv.X, fv.V, fv.B, fv.G, fv.U1, fv.U2,
+                                en.OMEGA, en.PHI, en.PHI, *fv.CAJA)
+    assert nueva_v == pytest.approx(inercia + hacia_b + hacia_g)
+    assert nueva_x == pytest.approx(fv.X + nueva_v)
+    assert len(fv.X) == 2 and 0 < en.OMEGA < 1 < en.PHI
+    assert inercia == pytest.approx(en.OMEGA * fv.V)
+    for termino, meta in ((hacia_b, fv.B), (hacia_g, fv.G)):
+        parte = termino / (en.PHI * (meta - fv.X))
+        assert np.all((0 < parte) & (parte < 1))

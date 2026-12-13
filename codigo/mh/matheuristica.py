@@ -68,7 +68,7 @@ def particion_conjuntos(
     costo total y, si se da ``max_rutas`` (K), a lo sumo K rutas.
     HiGHS lo resuelve hasta el óptimo (sin tolerancia ni límite de
     tiempo). Lanza ValueError si no hay ninguna partición posible."""
-    # [particion_ini]
+# [particion_ini]
     claves = list(conjunto)
     costos = np.array([conjunto[c][0] for c in claves], dtype=float)
     filas = [i - 1 for c in claves for i in sorted(c)]
@@ -87,7 +87,7 @@ def particion_conjuntos(
     usadas = np.flatnonzero(res.x > 0.5)
     elegidas = [conjunto[claves[j]][1] for j in usadas]
     return elegidas, float(res.fun)
-    # [particion_fin]
+# [particion_fin]
 
 
 @dataclass

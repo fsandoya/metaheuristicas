@@ -1,7 +1,7 @@
 """Las instancias de CVRPLIB del libro (secciones 5.1 y 5.2).
 
-1. Resume los conjuntos A, B y X incluidos en instancias/cvrplib/
-   (tablas/cap05/cvrplib.tex).
+1. Cuenta las instancias de los conjuntos A, B y X incluidos en
+   instancias/cvrplib/.
 2. Verifica cada solución publicada (.sol): que sea factible y que su
    costo, recalculado con distancias EUC_2D, sea el declarado.
 3. Dibuja A-n32-k5 y B-n31-k5 con sus rutas óptimas
@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from mh.experimentos import escribir_cifras_latex, escribir_tabla_latex
+from mh.experimentos import escribir_cifras_latex
 from mh.graficos import (
     crear_paneles,
     dibujar_rutas,
@@ -50,31 +50,22 @@ def verificar_solucion(
 # [verificar_fin]
 
 
-def rango(valores: list[int]) -> str:
-    """'31--79', o un solo número si todos son iguales."""
-    a, b = min(valores), max(valores)
-    return str(a) if a == b else f"{a}--{b}"
-
-
-def resumir_conjunto(conjunto: str) -> tuple[list[object], int]:
-    """Fila de la tabla y número de soluciones verificadas."""
+def resumir_conjunto(conjunto: str) -> dict[str, int]:
+    """Número de instancias de un conjunto, su menor y su mayor número
+    de clientes y cuántas soluciones publicadas se verificaron."""
     archivos = sorted((CARPETA / conjunto).glob("*.vrp"))
-    clientes, capacidades, demandas = [], [], []
+    clientes = []
     verificadas = 0
     for ruta in archivos:
-        inst = leer_cvrplib(ruta)
-        clientes.append(inst.num_clientes)
-        capacidades.append(inst.capacidad)
-        demandas += inst.demandas[1:]
+        clientes.append(leer_cvrplib(ruta).num_clientes)
         sol = ruta.with_suffix(".sol")
         if sol.exists():
             factible, declarado, calculado = verificar_solucion(ruta, sol)
             if not factible or declarado != calculado:
                 raise ValueError(f"{sol.name}: solución no verificada")
             verificadas += 1
-    fila = [conjunto, len(archivos), rango(clientes), rango(capacidades),
-            rango(demandas), verificadas]
-    return fila, verificadas
+    return {"instancias": len(archivos), "minimo": min(clientes),
+            "maximo": max(clientes), "verificadas": verificadas}
 
 
 def dibujar() -> dict[str, object]:
@@ -102,18 +93,16 @@ def dibujar() -> dict[str, object]:
 
 
 def main() -> None:
-    filas, total = [], 0
+    cifras: dict[str, object] = {"SolucionesVerificadas": 0}
     for conjunto in CONJUNTOS:
-        fila, verificadas = resumir_conjunto(conjunto)
-        filas.append(fila)
-        total += verificadas
-        print(fila)
-    escribir_tabla_latex(
-        carpeta_tablas(5) / "cvrplib.tex",
-        ["Conjunto", "Instancias", r"Clientes \(n\)",
-         r"Capacidad \(Q\)", r"Demandas \(q_i\)", "Con solución"],
-        filas, alineacion="@{}lrrrrr@{}", fuente=FUENTE)
-    cifras = {"SolucionesVerificadas": total, **dibujar()}
+        resumen = resumir_conjunto(conjunto)
+        print(conjunto, resumen)
+        cifras[f"CvrConjunto{conjunto}"] = resumen["instancias"]
+        cifras["SolucionesVerificadas"] += resumen["verificadas"]
+    # resumen es ahora el del conjunto X, el último
+    cifras["CvrMinX"] = resumen["minimo"]
+    cifras["CvrMaxX"] = resumen["maximo"]
+    cifras.update(dibujar())
     escribir_cifras_latex(carpeta_tablas(5) / "cvrplib_cifras.tex",
                           cifras, fuente=FUENTE)
     for clave, valor in cifras.items():

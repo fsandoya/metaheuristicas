@@ -22,7 +22,7 @@
     "w": [2, 1, 3, 1, 3]
   },
   "taller_metalmecanico": {
-    "_comentario": "Job shop 3 x 3: ruta de cada pedido como [maquina, horas]. Lo usa el solucionario (ejercicio 4.2). Datos ilustrativos.",
+    "_comentario": "Job shop 3 x 3: ruta de cada trabajo como [maquina, horas]. Lo usa el solucionario (ejercicio 4.2). Datos ilustrativos.",
     "maquinas": ["Corte", "Soldadura", "Pintura"],
     "operaciones": [[[0, 3], [1, 3], [2, 2]],
                     [[1, 2], [0, 4], [2, 3]],

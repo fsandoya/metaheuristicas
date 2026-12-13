@@ -17,6 +17,7 @@ ciudades, y una corrida del experimento, que coincide con su archivo.
 """
 
 import math
+import re
 from itertools import combinations
 
 import numpy as np
@@ -24,12 +25,14 @@ import pytest
 
 from cap04.datos import ciudades_ecuador
 from cap09.experimento import leer
-from cap13 import ejemplos, ejercicios, experimento
+from cap13 import ejemplos, ejercicios, experimento, figura_esquema
+from conftest import CODIGO, SOLO_CON_LIBRO
 from mh import dispersa as ds
 from mh import mdp
 from mh.aleatorio import crear_generador
 from mh.busqueda_local import Registro, descenso, es_optimo_local
 from mh.experimentos import entero_latex
+from mh.graficos import ANCHO_TEXTO_CM
 from mh.tabu import por_evaluaciones
 from mh.trayectorias import por_iteraciones, sin_mejora
 
@@ -563,3 +566,55 @@ def test_las_dos_reglas_del_conjunto_de_elite(nueve):
     assert sorted(v for _, v in elite) == [-10, -7]
     assert not ejercicios.sale_la_peor(elite, [6, 7], -6, 2)
     assert not ejercicios.sale_la_peor(elite, [4, 5], -20, 2)
+
+
+def test_el_esquema_tiene_los_cinco_metodos():
+    """Figura 13.1: las cajas llevan los números 1 a 5 de la lista de
+    la sección 13.1, con la mejora dos veces; caben en el dibujo, y
+    las flechas del flujo son horizontales o verticales."""
+    fe = figura_esquema
+    numeros = sorted(int(caja[2].split(".")[0])
+                     for caja in fe.CAJAS.values())
+    assert numeros == [1, 2, 2, 3, 4, 5]
+    for (x, y), ancho, _, _ in fe.CAJAS.values():
+        assert 0 <= x - ancho / 2 and x + ancho / 2 <= ANCHO_TEXTO_CM
+        assert fe.ALTO_CAJA / 2 <= y <= fe.ALTO_CM - fe.ALTO_CAJA / 2
+    nodos = set(fe.CAJAS) | set(fe.CONJUNTOS)
+    for origen, lado_o, destino, lado_d in fe.FLUJO:
+        assert {origen, destino} <= nodos
+        x1, y1 = fe.ancla(origen, lado_o)
+        x2, y2 = fe.ancla(destino, lado_d)
+        assert x1 == pytest.approx(x2) or y1 == pytest.approx(y2)
+
+
+@SOLO_CON_LIBRO
+def test_el_esquema_cita_las_lineas_del_algoritmo():
+    """Las líneas que la Figura 13.1 pone bajo cada caja son las del
+    Algoritmo 13.1 que usan ese método."""
+    ruta = CODIGO.parent / "capitulos" / "cap13" / "sec13_1_plantilla.tex"
+    fuente = ruta.read_text(encoding="utf-8")
+    cuerpo = fuente.split(r"\begin{algorithm}")[1].split(
+        r"\end{algorithm}")[0]
+    claves = {"generar": r"\FnGenerar{", "mejorar": r"\FnMejorar{",
+              "combinar": r"\FnCombinar{", "pares": r"\ParaCada{",
+              "armar": r"mejores soluciones de \(P\)",
+              "entrar": r"mejores soluciones de \(R \cup C\)",
+              "conservar": r"mejores soluciones de \(R\)\;"}
+    # algorithm2e numera cada instrucción (termina en \;) y cada
+    # encabezado de bloque
+    numero, donde = 0, {}
+    for linea in cuerpo.splitlines():
+        for nombre, clave in claves.items():
+            if clave in linea:
+                donde.setdefault(nombre, []).append(numero + 1)
+        if r"\;" in linea or re.search(
+                r"\\(Repetir|Para|ParaCada|Mientras)\{", linea):
+            numero += 1
+    lineas = {nombre: [int(k) for k in re.findall(r"\d+", caja[3])]
+              for nombre, caja in figura_esquema.CAJAS.items()}
+    assert lineas["generar"] == donde["generar"]
+    assert lineas["mejorar_p"] + lineas["mejorar_c"] == donde["mejorar"]
+    assert lineas["actualizar"] == donde["armar"] + donde["entrar"]
+    assert lineas["subconjuntos"] == donde["pares"]
+    assert lineas["combinar"] == donde["combinar"]
+    assert [figura_esquema.LINEA_RECONSTRUCCION] == donde["conservar"]

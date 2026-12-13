@@ -317,6 +317,10 @@ def cifras_pruebas() -> dict:
     reactivo = wilcoxon_pareado(valores("R"), valores(mejor))
     gana_cero, empata_cero = victorias("0", mejor)
     gana_peor, empata_peor = victorias(peor, mejor)
+    # el texto dice que gana en todas las corridas menos una, y que
+    # en esa empata
+    assert empata_cero == 1
+    assert gana_cero == len(valores(mejor)) - 1
     return {"PruebaMejorAlfa": mejor,
             "PruebaPeorAlfa": peor,
             "PruebaCorridas": len(valores(mejor)),
