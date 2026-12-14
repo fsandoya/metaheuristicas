@@ -262,13 +262,30 @@ def leer_cifras(nombre: str) -> dict[str, str]:
     return dict(re.findall(r"\\def\\cifra(\w+)\{(.*)\}", texto))
 
 
+def scipy_del_libro() -> bool:
+    """Indica si scipy es la versión que produjo las salidas del
+    libro (Tabla A.1).
+
+    Los nodos que explora HiGHS cambian con la versión de scipy
+    (sección B.2); los óptimos y las demás cifras, no.
+    """
+    from importlib.metadata import version
+
+    from apA.versiones import leer_entornos
+    libro = leer_entornos().get("libro", {})
+    return libro.get("scipy") == version("scipy")
+
+
 def test_cifras_de_los_ejemplos_al_dia():
     from apB import ejemplos
     cifras = leer_cifras("ejemplos_cifras.tex")
+    con_nodos = scipy_del_libro()
     for parte in (ejemplos.recubrimientos, ejemplos.gira_ciudades,
                   ejemplos.gasolineras, ejemplos.diez_clientes,
                   ejemplos.flow_shop_pequeno, ejemplos.cifras_largas):
         for clave, valor in parte().items():
+            if clave.endswith("Nodos") and not con_nodos:
+                continue
             if isinstance(valor, int):
                 valor = entero_latex(valor)
             assert cifras[clave] == str(valor), clave

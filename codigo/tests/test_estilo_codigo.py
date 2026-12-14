@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import CODIGO, HAY_LIBRO
+from conftest import CODIGO, HAY_LIBRO, archivos_py
 
 SOLUCIONARIO = CODIGO.parent / "solucionario" / "codigo"
 CARPETAS = (CODIGO, SOLUCIONARIO) if HAY_LIBRO else (CODIGO,)
@@ -22,8 +22,7 @@ ARCHIVOS = sorted(
     p
     for carpeta in CARPETAS
     if carpeta.is_dir()
-    for p in carpeta.rglob("*.py")
-    if "__pycache__" not in p.parts
+    for p in archivos_py(carpeta)
 )
 MAXIMO = 74
 

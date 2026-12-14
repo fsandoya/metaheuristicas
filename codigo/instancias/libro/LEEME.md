@@ -95,8 +95,9 @@ FIN
 - Origen: «Cuadro de distancias entre las diferentes ciudades del
   Ecuador (kilómetros)» del Ministerio de Transporte y Obras Públicas
   (MTOP), entregado por el autor el 2026-12-04 como «distancias ciudades
-  del ecuador.csv» (codificación Windows-1252). Año: 2026 (dato del
-  autor). El autor no dio un enlace de publicación.
+  del ecuador.csv» (codificación Windows-1252). Año: 2016 (el cuadro
+  está actualizado a ese año, según indicó el autor el 2026-12-13).
+  El autor no dio un enlace de publicación.
 - Conversión: se pasó a UTF-8 y se quitaron los separadores de miles.
   En el original, las distancias mayores que 999 km se escriben «1,04»,
   «1,087», «1,088», «1,092» y «1,014»; se leyeron como 1040, 1087,

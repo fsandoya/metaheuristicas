@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import CODIGO, HAY_LIBRO
+from conftest import CODIGO, HAY_LIBRO, archivos_py
 
 if not HAY_LIBRO:
     pytest.skip("necesita las fuentes LaTeX del libro",
@@ -31,9 +31,7 @@ ARCHIVOS = sorted(
     [p for c in CARPETAS for p in (RAIZ / c).rglob("*.tex")]
     + [RAIZ / "main.tex", RAIZ / "preambulo.tex"]
 )
-ARCHIVOS_PY = sorted(
-    p for p in CODIGO.rglob("*.py") if "__pycache__" not in p.parts
-)
+ARCHIVOS_PY = archivos_py(CODIGO)
 ANGULARES = (chr(0xAB), chr(0xBB))  # comillas angulares
 PROHIBIDAS = re.compile(r"están\s+graduad|\bdé\b", re.IGNORECASE)
 PRIMER_ANO = 1970  # año de la obra más antigua que se puede citar

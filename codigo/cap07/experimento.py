@@ -402,11 +402,14 @@ def tabla_versiones(optimo: int) -> dict:
         alineacion="@{}lrrr@{}", decimales=1,
         fuente=f"{FUENTE}; {FIGURA}, promedio de las semillas")
     base = medias["recalculando"]["ms"]
+    # la tabla da los tiempos con un decimal, así que esta
+    # razón solo tiene dos cifras seguras: va en centenas
+    bits = int(round(base / medias["bits"]["ms"], -2))
     return {
         "AceRecalculaMs": base,
         "AceIncrementalVeces": round(base / medias["incremental"]["ms"]),
         "AceCandidatosVeces": round(base / medias["candidatos"]["ms"]),
-        "AceBitsVeces": round(base / medias["bits"]["ms"]),
+        "AceBitsVeces": bits,
         "AceEvalCandidatos": medias["candidatos"]["eval"],
         "AceEvalCompleta": medias["incremental"]["eval"],
         "AceEvalBits": medias["bits"]["eval"],

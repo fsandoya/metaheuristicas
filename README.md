@@ -24,7 +24,7 @@ repositorio.
 ## Requisitos
 
 Python 3.12 o posterior y cinco bibliotecas: numpy, matplotlib,
-networkx, SciPy y pytest. El archivo `codigo/requirements.txt` indica
+networkx, scipy y pytest. El archivo `codigo/requirements.txt` indica
 las versiones mínimas.
 
 ## Instalación
@@ -41,6 +41,11 @@ las versiones mínimas.
    .venv\Scripts\Activate.ps1
    python -m pip install -r requirements.txt
    ```
+
+   Si Windows no permite ejecutar el archivo de activación, la
+   documentación de Python indica cómo autorizarlo para el usuario;
+   otra salida es no activar el entorno y escribir
+   `.venv\Scripts\python` en lugar de `python`.
 
    En macOS o Linux:
 

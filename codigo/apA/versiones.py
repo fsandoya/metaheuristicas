@@ -37,7 +37,6 @@ from mh.experimentos import escribir_cifras_latex, escribir_tabla_latex
 from mh.rutas import CODIGO
 
 PAQUETES = ("numpy", "matplotlib", "networkx", "scipy", "pytest")
-NOMBRES = {"scipy": "SciPy"}
 PAPELES = ("libro", "comprobacion")
 RESULTADOS = CODIGO / "apA" / "resultados" / "entornos.csv"
 COLUMNAS = ("papel", "python", *PAQUETES, "pruebas", "segundos")
@@ -131,8 +130,8 @@ def escribir_tablas() -> None:
     filas = [["Python", minimas["python"], libro["python"],
               prueba["python"]]]
     for paquete in PAQUETES:
-        filas.append([NOMBRES.get(paquete, paquete), minimas[paquete],
-                      libro[paquete], prueba[paquete]])
+        filas.append([paquete, minimas[paquete], libro[paquete],
+                      prueba[paquete]])
     filas.append(["Pruebas que pasan", "--", pruebas_que_pasan(libro),
                   pruebas_que_pasan(prueba)])
     fuente = "apA/versiones.py (sin números al azar)"
