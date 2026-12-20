@@ -4,6 +4,19 @@ Código del libro de **Fernando Sandoya** (ORCID
 [0000-0002-0011-4003](https://orcid.org/0000-0002-0011-4003)),
 tercera edición, JB Grupo Editorial, Guayaquil, Ecuador, 2026.
 
+- **Libro impreso:**
+  [Metaheurísticas en Amazon](https://www.amazon.com/dp/990702502X)
+- **DOI:**
+  [10.5281/zenodo.25293510](https://doi.org/10.5281/zenodo.25293510)
+- **ISBN:** 978-9907-0-2502-6
+
+El libro enseña a entender, programar y evaluar heurísticas y
+metaheurísticas para problemas de optimización combinatoria de la
+logística, el transporte y la producción. Cada método se explica por
+cuatro vías que se corresponden entre sí: la idea intuitiva, el
+seudocódigo, un ejemplo resuelto a mano y una implementación en Python
+con un experimento computacional.
+
 Aquí están todos los programas del libro, sus pruebas, las instancias
 de prueba y las tablas y figuras que esos programas escriben, tal como
 aparecen en el libro. El texto del libro no forma parte de este
@@ -97,6 +110,7 @@ las gasolineras de Guayaquil provienen de OpenStreetMap
 
 Sandoya, F. (2026). *Metaheurísticas: algoritmos inteligentes y códigos
 en Python para problemas complejos* (3.ª ed.). JB Grupo Editorial.
+ISBN 978-9907-0-2502-6. <https://doi.org/10.5281/zenodo.25293510>
 
 ## Licencia
 
