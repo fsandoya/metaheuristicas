@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metaheurísticas: algoritmos inteligentes y códigos en Python para problemas complejos | Libro de Fernando Sandoya</title>
+<meta name="description" content="Libro de Fernando Sandoya, tercera edición (2026): heurísticas y metaheurísticas con seudocódigo, ejemplos resueltos a mano y código abierto en Python.">
+<meta name="author" content="Fernando Sandoya">
+<link rel="canonical" href="https://fsandoya.github.io/metaheuristicas/">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141414">
+<!-- Verificación de Google Search Console: pegar aquí la etiqueta meta que entrega Google. -->
+
+<meta property="og:type" content="book">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="Metaheurísticas, libro de Fernando Sandoya">
+<meta property="og:title" content="Metaheurísticas: algoritmos inteligentes y códigos en Python para problemas complejos">
+<meta property="og:description" content="Libro de Fernando Sandoya, tercera edición. Cada método se explica con la idea intuitiva, el seudocódigo, un ejemplo resuelto a mano y código abierto en Python.">
+<meta property="og:url" content="https://fsandoya.github.io/metaheuristicas/">
+<meta property="og:image" content="https://fsandoya.github.io/metaheuristicas/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portada del libro Metaheurísticas, de Fernando Sandoya, tercera edición">
+<meta property="book:isbn" content="9789907025026">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "@id": "https://fsandoya.github.io/metaheuristicas/#libro",
+  "name": "Metaheurísticas: algoritmos inteligentes y códigos en Python para problemas complejos",
+  "alternateName": "Metaheurísticas",
+  "author": {
+    "@type": "Person",
+    "name": "Fernando Sandoya",
+    "sameAs": "https://orcid.org/0000-0002-0011-4003",
+    "image": "https://fsandoya.github.io/metaheuristicas/autor.jpg",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Escuela Superior Politécnica del Litoral (ESPOL)"
+    }
+  },
+  "bookEdition": "3.ª edición",
+  "bookFormat": "https://schema.org/Paperback",
+  "isbn": "9789907025026",
+  "numberOfPages": 354,
+  "inLanguage": "es",
+  "datePublished": "2026",
+  "publisher": {
+    "@type": "Organization",
+    "name": "JB Grupo Editorial"
+  },
+  "description": "Libro de texto sobre heurísticas y metaheurísticas para problemas de optimización combinatoria de la logística, el transporte y la producción. Cada método se explica con la idea intuitiva, el seudocódigo, un ejemplo resuelto a mano y una implementación en Python con un experimento computacional.",
+  "keywords": "metaheurísticas, optimización combinatoria, heurísticas, Python, GRASP, búsqueda tabú, recocido simulado, algoritmos genéticos, problema del agente viajero, ruteo de vehículos, investigación de operaciones, logística",
+  "image": "https://fsandoya.github.io/metaheuristicas/portada.jpg",
+  "url": "https://fsandoya.github.io/metaheuristicas/",
+  "mainEntityOfPage": "https://fsandoya.github.io/metaheuristicas/",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.25293510"
+  },
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.25293510",
+    "https://www.amazon.com/dp/990702502X",
+    "https://github.com/fsandoya/metaheuristicas"
+  ]
+}
+</script>
+
+<style>
+:root {
+  --tinta: #141414;
+  --tinta-2: #1c1c1b;
+  --crema: #ece9d8;
+  --crema-2: #bdb9a6;
+  --naranja: #f75107;
+  --papel: #faf8f2;
+  --papel-2: #f1eee4;
+  --tarjeta: #ffffff;
+  --texto: #1c1c1a;
+  --texto-2: #55534b;
+  --linea: #dcd8ca;
+  --acento: #b23a04;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #161615;
+    --papel-2: #1c1c1b;
+    --tarjeta: #202020;
+    --texto: #e8e5d6;
+    --texto-2: #b3afa0;
+    --linea: #353430;
+    --acento: #ff8a4f;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--texto);
+  background: var(--papel);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--acento); text-underline-offset: 0.16em; }
+a:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 3px;
+}
+.ancho { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.salto {
+  position: absolute; left: 1rem; top: -4rem; z-index: 2;
+  padding: 0.6rem 1rem; background: var(--naranja); color: var(--tinta);
+  font: 600 0.95rem var(--sans);
+}
+.salto:focus { top: 1rem; }
+
+/* ------------------------------------------------------- cabecera */
+.cabecera {
+  color: var(--crema);
+  background-color: var(--tinta);
+  background-image:
+    linear-gradient(90deg, rgba(20, 20, 20, 0.97) 0%,
+      rgba(20, 20, 20, 0.86) 48%, rgba(20, 20, 20, 0.45) 100%),
+    url("fondo.svg");
+  background-size: cover;
+  background-position: center;
+}
+.menu {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem;
+  justify-content: flex-end;
+  padding: 1.4rem 0 0; margin: 0; list-style: none;
+  font: 600 0.78rem var(--sans);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.menu a { color: var(--crema-2); text-decoration: none; }
+.menu a:hover { color: var(--crema); }
+.presentacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 3.5rem; align-items: center;
+  padding: 3.2rem 0 4.6rem;
+}
+.etiqueta {
+  display: inline-block; margin: 0 0 1.5rem;
+  padding: 0.38rem 0.85rem;
+  border: 1.5px solid var(--naranja); color: var(--naranja);
+  font: 600 0.78rem var(--sans);
+  letter-spacing: 0.18em; text-transform: uppercase;
+}
+h1 { margin: 0; font-weight: 400; }
+.titulo {
+  display: block;
+  font-size: clamp(2.7rem, 7.2vw, 5.1rem);
+  font-weight: 700; line-height: 1.02; letter-spacing: -0.012em;
+}
+.subtitulo {
+  display: block; margin-top: 1rem; max-width: 24em;
+  font-size: clamp(1.2rem, 2.3vw, 1.6rem);
+  font-style: italic; line-height: 1.32; color: var(--crema-2);
+}
+.autor { margin: 1.5rem 0 0; font: 600 1.15rem var(--sans); }
+.entrada {
+  margin: 1.7rem 0 0; max-width: 35em;
+  font-size: 1.1rem; color: #d8d4c2;
+}
+.entrada strong { color: var(--crema); font-weight: 700; }
+.botones {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  margin: 2.1rem 0 0; padding: 0; list-style: none;
+}
+.boton {
+  display: inline-block; padding: 0.78rem 1.25rem;
+  border: 1.5px solid rgba(236, 233, 216, 0.45); border-radius: 3px;
+  color: var(--crema); text-decoration: none;
+  font: 600 0.95rem var(--sans);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.boton:hover { border-color: var(--crema); }
+.boton.principal {
+  background: var(--naranja); border-color: var(--naranja);
+  color: var(--tinta);
+}
+.boton.principal:hover { background: #ff6c2b; border-color: #ff6c2b; }
+.boton:focus-visible { outline-color: var(--crema); }
+.figura-portada { margin: 0; justify-self: end; max-width: 21rem; }
+.figura-portada img {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(236, 233, 216, 0.16),
+    0 34px 60px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* --------------------------------------------------------- cifras */
+.cifras { background: var(--tinta-2); color: var(--crema); }
+.cifras dl {
+  display: grid; margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0 1.5rem;
+}
+.cifras dl > div {
+  display: flex; flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 1.5rem 0 1.6rem;
+  border-top: 3px solid var(--naranja);
+}
+.cifras dt {
+  font: 600 0.76rem var(--sans); color: var(--crema-2);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.cifras dd {
+  margin: 0 0 0.25rem; font-size: 2.5rem; font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ------------------------------------------------------ secciones */
+section { padding: 4.6rem 0; }
+section.cifras { padding: 0; }
+.tono { background: var(--papel-2); }
+h2 {
+  margin: 0 0 1.6rem;
+  font-size: clamp(1.75rem, 3.3vw, 2.35rem);
+  line-height: 1.15; letter-spacing: -0.005em;
+}
+h2::before {
+  content: ""; display: block; width: 3rem; height: 3px;
+  margin-bottom: 1.15rem; background: var(--naranja);
+}
+h3 { margin: 0 0 0.45rem; font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0 0 1.15rem; }
+.prosa { max-width: 42rem; }
+.prosa > :last-child { margin-bottom: 0; }
+
+.vias {
+  display: grid; gap: 1.25rem; counter-reset: via;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  margin: 2.6rem 0 0; padding: 0; list-style: none;
+}
+.vias li {
+  counter-increment: via; padding: 1.5rem 1.4rem 1.6rem;
+  background: var(--tarjeta); border: 1px solid var(--linea);
+  border-radius: 3px;
+}
+.vias li::before {
+  content: counter(via); display: block; margin-bottom: 0.85rem;
+  font-size: 2.6rem; font-weight: 700; line-height: 1;
+  color: var(--acento);
+}
+.vias p { margin: 0; font-size: 0.98rem; color: var(--texto-2); }
+
+.rasgos {
+  display: grid; gap: 1.6rem 2.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  margin: 0; padding: 0; list-style: none;
+}
+.rasgos li { padding-left: 1.15rem; border-left: 2px solid var(--naranja); }
+.rasgos strong { display: block; margin-bottom: 0.2rem; }
+.rasgos span { color: var(--texto-2); font-size: 1rem; }
+
+.partes {
+  display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr));
+}
+.parte {
+  padding: 1.4rem 1.5rem 1.3rem; background: var(--tarjeta);
+  border: 1px solid var(--linea); border-top: 3px solid var(--texto);
+  border-radius: 3px;
+}
+.parte .rotulo {
+  margin: 0 0 0.3rem; color: var(--acento);
+  font: 600 0.76rem var(--sans);
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.parte h3 { font-size: 1.22rem; margin-bottom: 0.8rem; }
+.parte ol { margin: 0; padding-left: 1.7rem; font-size: 0.99rem; }
+.parte li { margin: 0.32rem 0; padding-left: 0.2rem; }
+.parte li::marker { color: var(--texto-2); font-family: var(--sans); }
+
+.dos {
+  display: grid; gap: 2.5rem 3.5rem; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+pre {
+  margin: 0; overflow-x: auto;
+  font-family: var(--mono); font-size: 0.86rem; line-height: 1.75;
+}
+.terminal {
+  padding: 1.4rem 1.5rem; border-radius: 4px;
+  background: var(--tinta); color: var(--crema);
+  border: 1px solid #2b2b29;
+}
+.terminal .c { color: #96927f; }
+.terminal .s { color: var(--naranja); }
+code { font-family: var(--mono); font-size: 0.9em; }
+
+.ficha { margin: 0; }
+.ficha div {
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem; padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.ficha div:first-child { border-top: 1px solid var(--linea); }
+.ficha dt {
+  padding-top: 0.22rem; color: var(--texto-2);
+  font: 600 0.76rem var(--sans);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.ficha dd { margin: 0; }
+.enlaces { margin: 0; padding: 0; list-style: none; }
+.enlaces li {
+  padding: 1.1rem 1.3rem; margin-bottom: 0.9rem;
+  background: var(--tarjeta); border: 1px solid var(--linea);
+  border-left: 3px solid var(--naranja); border-radius: 3px;
+}
+.enlaces a { font-weight: 700; font-size: 1.08rem; }
+.enlaces span {
+  display: block; margin-top: 0.15rem;
+  color: var(--texto-2); font-size: 0.97rem;
+}
+.cita {
+  margin: 0 0 1.4rem; padding: 1.2rem 1.4rem;
+  background: var(--tarjeta); border: 1px solid var(--linea);
+  border-radius: 3px; overflow-wrap: anywhere;
+}
+.bibtex {
+  padding: 1.2rem 1.4rem; background: var(--tarjeta);
+  border: 1px solid var(--linea); border-radius: 3px;
+}
+.autor-bloque {
+  display: grid; gap: 2.8rem; align-items: start;
+  grid-template-columns: 15rem minmax(0, 1fr);
+}
+.foto-autor { margin: 0; }
+.foto-autor img {
+  border-radius: 3px; box-shadow: 0 0 0 1px var(--linea);
+}
+.obras { margin: 0 0 1.15rem; padding: 0; list-style: none; }
+.obras li {
+  margin: 0 0 0.75rem; padding-left: 1.1rem;
+  border-left: 2px solid var(--naranja); font-size: 0.99rem;
+}
+.rotulo-menor {
+  margin: 0 0 0.5rem; color: var(--texto-2);
+  font: 600 0.76rem var(--sans);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------ pie */
+footer {
+  padding: 2.6rem 0 3rem; background: var(--tinta);
+  color: var(--crema-2); font: 0.88rem/1.6 var(--sans);
+}
+footer p { margin: 0 0 0.5rem; max-width: 46rem; }
+footer a { color: var(--crema); }
+
+@media (max-width: 52rem) {
+  section { padding: 3.4rem 0; }
+  .cabecera {
+    background-image:
+      linear-gradient(rgba(20, 20, 20, 0.9), rgba(20, 20, 20, 0.9)),
+      url("fondo.svg");
+  }
+  .menu { justify-content: flex-start; }
+  .presentacion {
+    grid-template-columns: minmax(0, 1fr); gap: 2.2rem;
+    padding: 2.2rem 0 3.4rem;
+  }
+  .figura-portada { order: -1; justify-self: start; max-width: 12.5rem; }
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .autor-bloque { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .foto-autor { max-width: 11rem; }
+  .cifras dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cifras dd { font-size: 2.1rem; }
+  pre { font-size: 0.78rem; }
+}
+@media print {
+  .menu, .botones, .salto { display: none; }
+  .cabecera, .cifras, footer { background: none; color: #000; }
+  .subtitulo, .entrada, .cifras dt, footer a { color: #000; }
+  section { padding: 1.5rem 0; }
+}
+</style>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="ancho">
+    <nav aria-label="Secciones de la página">
+      <ul class="menu">
+        <li><a href="#libro">El libro</a></li>
+        <li><a href="#contenido">Contenido</a></li>
+        <li><a href="#codigo">Código</a></li>
+        <li><a href="#ficha">Ficha</a></li>
+        <li><a href="#citar">Cómo citar</a></li>
+        <li><a href="#autor">Autor</a></li>
+      </ul>
+    </nav>
+    <div class="presentacion">
+      <div>
+        <p class="etiqueta">Tercera edición</p>
+        <h1>
+          <span class="titulo">Metaheurísticas</span><span class="oculto">: </span>
+          <span class="subtitulo">Algoritmos inteligentes y códigos en Python para problemas complejos</span>
+        </h1>
+        <p class="autor">Fernando Sandoya</p>
+        <p class="entrada"><strong>Revisar una por una todas las rutas de un camión que visita 24 clientes tomaría casi diez millones de años, aun a mil millones de rutas por segundo.</strong> Las metaheurísticas encuentran soluciones de buena calidad en un tiempo razonable. Este libro enseña a entenderlas, programarlas y evaluarlas con rigor: del problema a la idea y luego al código.</p>
+        <ul class="botones">
+          <li><a class="boton principal" href="https://www.amazon.com/dp/990702502X" rel="noopener">Libro impreso en Amazon</a></li>
+          <li><a class="boton" href="https://github.com/fsandoya/metaheuristicas" rel="noopener">Código en GitHub</a></li>
+          <li><a class="boton" href="https://doi.org/10.5281/zenodo.25293510" rel="noopener">Muestra y DOI</a></li>
+        </ul>
+      </div>
+      <figure class="figura-portada">
+        <img src="portada.jpg" width="800" height="1200" alt="Portada del libro Metaheurísticas: algoritmos inteligentes y códigos en Python para problemas complejos, de Fernando Sandoya, tercera edición, JB Grupo Editorial">
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main id="principal">
+
+<section class="cifras" aria-label="El libro en cifras">
+  <div class="ancho">
+    <dl>
+      <div><dt>Capítulos</dt><dd>15</dd></div>
+      <div><dt>Algoritmos</dt><dd>48</dd></div>
+      <div><dt>Ejercicios</dt><dd>175</dd></div>
+      <div><dt>Pruebas automáticas</dt><dd>1803</dd></div>
+      <div><dt>Páginas</dt><dd>354</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="libro">
+  <div class="ancho">
+    <h2>El libro</h2>
+    <div class="prosa">
+      <p>Planificar rutas de reparto, secuenciar la producción, ubicar centros de distribución o elaborar horarios son problemas de optimización combinatoria. En ellos el número de alternativas crece tanto que, cuando el problema es grande, un método exacto puede tardar más de lo que la decisión admite. Las heurísticas y las metaheurísticas son la respuesta práctica, y este libro las presenta desde los fundamentos hasta las tendencias actuales.</p>
+      <p>El libro recoge las lecciones del curso de Metaheurísticas de la carrera de Ingeniería en Logística y Transporte de la Escuela Superior Politécnica del Litoral (ESPOL). La tercera edición es una revisión profunda de la anterior: todo el código se reescribió en Python, con pruebas automáticas y semillas explícitas, de modo que cada tabla y cada figura de resultados se puede reproducir.</p>
+      <p>Está dirigido a estudiantes de ingeniería y ciencias aplicadas, alumnos de posgrado y profesionales de la logística, el transporte y la producción, con fundamentos de programación y de optimización lineal.</p>
+    </div>
+
+    <h3 class="oculto">Cada método, por cuatro vías</h3>
+    <ol class="vias" aria-label="Cada método se explica por cuatro vías">
+      <li>
+        <h3>La idea intuitiva</h3>
+        <p>Por qué funciona el método, antes de cualquier fórmula.</p>
+      </li>
+      <li>
+        <h3>El seudocódigo</h3>
+        <p>Completo e independiente del lenguaje, con las líneas numeradas.</p>
+      </li>
+      <li>
+        <h3>Un ejemplo resuelto a mano</h3>
+        <p>Una instancia pequeña, con la traza paso a paso.</p>
+      </li>
+      <li>
+        <h3>La implementación en Python</h3>
+        <p>Con un experimento computacional que el lector puede reproducir.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="tono" id="novedades">
+  <div class="ancho">
+    <h2>Qué encontrará en esta edición</h2>
+    <ul class="rasgos">
+      <li><strong>Problemas reales</strong><span>Agente viajero, ruteo de vehículos, <i lang="en">flow shop</i> y <i lang="en">job shop</i>, localización, asignación, empaquetamiento, horarios y diversidad máxima, con ejemplos en ciudades del Ecuador.</span></li>
+      <li><strong>Los métodos clave</strong><span>GRASP, búsqueda tabú, recocido simulado, búsqueda de vecindad variable, ALNS, algoritmos genéticos y meméticos, búsqueda dispersa, enjambres de partículas y colonias de hormigas.</span></li>
+      <li><strong>48 algoritmos y 175 ejercicios</strong><span>Ejercicios conceptuales, de traza manual, de programación y de experimentación al final de cada capítulo.</span></li>
+      <li><strong>Código abierto y probado</strong><span>Un paquete de Python con más de 1800 pruebas automáticas. Cada tabla y cada figura de resultados se reproduce con semillas fijas.</span></li>
+      <li><strong>Experimentos con rigor</strong><span>Instancias de la literatura (TSPLIB, CVRPLIB, Taillard), varias semillas, brechas respecto del óptimo y pruebas estadísticas.</span></li>
+      <li><strong>Lo más reciente, con mirada crítica</strong><span>Matheurísticas, hiperheurísticas y modelos de lenguaje para diseñar heurísticas, sin confundir la novedad con una metáfora nueva.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contenido">
+  <div class="ancho">
+    <h2>Contenido</h2>
+    <div class="partes">
+      <div class="parte">
+        <p class="rotulo">Parte I</p>
+        <h3>Fundamentos</h3>
+        <ol>
+          <li>Problemas complejos y metaheurísticas</li>
+          <li>Grafos y redes</li>
+          <li>Complejidad computacional</li>
+          <li>Problemas de optimización combinatoria</li>
+          <li>Instancias de prueba y evaluación experimental</li>
+        </ol>
+      </div>
+      <div class="parte">
+        <p class="rotulo">Parte II</p>
+        <h3>Heurísticas clásicas</h3>
+        <ol start="6">
+          <li>Heurísticas constructivas</li>
+          <li>Búsqueda local</li>
+        </ol>
+      </div>
+      <div class="parte">
+        <p class="rotulo">Parte III</p>
+        <h3>Metaheurísticas de trayectoria</h3>
+        <ol start="8">
+          <li>Aleatorización, multiarranque y GRASP</li>
+          <li>Búsqueda local iterada y búsqueda de vecindad variable</li>
+          <li>Recocido simulado</li>
+          <li>Búsqueda tabú</li>
+        </ol>
+      </div>
+      <div class="parte">
+        <p class="rotulo">Parte IV</p>
+        <h3>Metaheurísticas de población</h3>
+        <ol start="12">
+          <li>Algoritmos genéticos y evolutivos</li>
+          <li>Búsqueda dispersa y reencadenamiento de trayectorias</li>
+          <li>Optimización por enjambre de partículas y otras metaheurísticas de población</li>
+        </ol>
+      </div>
+      <div class="parte">
+        <p class="rotulo">Parte V</p>
+        <h3>Más allá de los métodos clásicos</h3>
+        <ol start="15">
+          <li>Hibridación, estado del arte y tendencias</li>
+        </ol>
+      </div>
+      <div class="parte">
+        <p class="rotulo">Al final del libro</p>
+        <h3>Apéndices</h3>
+        <ol type="A">
+          <li>Python para metaheurísticas y el paquete mh</li>
+          <li>Modelos exactos y <i lang="en">solvers</i> para verificar óptimos</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tono" id="codigo">
+  <div class="ancho">
+    <h2>El código</h2>
+    <div class="dos">
+      <div class="prosa">
+        <p>Todos los programas del libro, sus pruebas, las instancias de prueba y las tablas y figuras que esos programas escriben están en un <a href="https://github.com/fsandoya/metaheuristicas" rel="noopener">repositorio público de GitHub</a>, con la licencia MIT.</p>
+        <p>El paquete <code>mh</code>, común a todo el libro, reúne la lectura de instancias, la evaluación de soluciones, las vecindades, las metaheurísticas, los experimentos y los gráficos. Los capítulos lo reutilizan en lugar de repetir código.</p>
+        <p>Se necesita Python 3.12 o posterior y cinco bibliotecas: numpy, matplotlib, networkx, scipy y pytest.</p>
+      </div>
+      <pre class="terminal" aria-label="Órdenes para instalar y ejecutar el código"><span class="c"># Desde la carpeta codigo/ del repositorio</span>
+<span class="s">$</span> python -m pip install -r requirements.txt
+
+<span class="c"># El primer programa del libro</span>
+<span class="s">$</span> python -m cap01.primer_contacto
+
+<span class="c"># Las 1803 pruebas</span>
+<span class="s">$</span> python -m pytest</pre>
+    </div>
+  </div>
+</section>
+
+<section id="ficha">
+  <div class="ancho">
+    <h2>Ficha del libro</h2>
+    <div class="dos">
+      <dl class="ficha">
+        <div><dt>Título</dt><dd>Metaheurísticas: algoritmos inteligentes y códigos en Python para problemas complejos</dd></div>
+        <div><dt>Autor</dt><dd>Fernando Sandoya</dd></div>
+        <div><dt>Edición</dt><dd>Tercera, 2026</dd></div>
+        <div><dt>Editorial</dt><dd>JB Grupo Editorial, Guayaquil, Ecuador</dd></div>
+        <div><dt>ISBN</dt><dd>978-9907-0-2502-6</dd></div>
+        <div><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25293510" rel="noopener">10.5281/zenodo.25293510</a></dd></div>
+        <div><dt>Extensión</dt><dd>354 páginas</dd></div>
+        <div><dt>Formato</dt><dd>Tapa blanda, 17 × 25.5 cm</dd></div>
+        <div><dt>Idioma</dt><dd>Español</dd></div>
+      </dl>
+      <ul class="enlaces">
+        <li><a href="https://www.amazon.com/dp/990702502X" rel="noopener">Libro impreso</a><span>La edición en tapa blanda, en Amazon.</span></li>
+        <li><a href="https://doi.org/10.5281/zenodo.25293510" rel="noopener">Muestra del libro</a><span>Una muestra de 11 páginas, en Zenodo, con el DOI del libro.</span></li>
+        <li><a href="https://github.com/fsandoya/metaheuristicas" rel="noopener">Código del libro</a><span>Los programas, las pruebas y las instancias, en GitHub.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="tono" id="citar">
+  <div class="ancho">
+    <h2>Cómo citar</h2>
+    <div class="dos">
+      <div>
+        <p class="rotulo-menor">APA, 7.ª edición</p>
+        <p class="cita">Sandoya, F. (2026). <i>Metaheurísticas: algoritmos inteligentes y códigos en Python para problemas complejos</i> (3.ª ed.). JB Grupo Editorial. https://doi.org/10.5281/zenodo.25293510</p>
+      </div>
+      <div>
+        <p class="rotulo-menor">BibTeX</p>
+        <pre class="bibtex">@book{sandoya2026metaheuristicas,
+  author    = {Sandoya, Fernando},
+  title     = {Metaheurísticas: algoritmos inteligentes
+               y códigos en Python para problemas
+               complejos},
+  edition   = {3},
+  publisher = {JB Grupo Editorial},
+  address   = {Guayaquil, Ecuador},
+  year      = {2026},
+  isbn      = {978-9907-0-2502-6},
+  doi       = {10.5281/zenodo.25293510}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="autor">
+  <div class="ancho">
+    <h2>El autor</h2>
+    <div class="autor-bloque">
+    <figure class="foto-autor">
+      <img src="autor.jpg" width="640" height="800" loading="lazy" alt="Fernando Sandoya, autor del libro">
+    </figure>
+    <div class="prosa">
+      <p><strong>Fernando Sandoya</strong> es Ph.D. en ingeniería por la Universidad Nacional Autónoma de México, profesor principal de la Facultad de Ciencias Naturales y Matemáticas de la Escuela Superior Politécnica del Litoral (ESPOL) y de la carrera de Ingeniería Industrial de la Universidad de Guayaquil.</p>
+      <p>Su trabajo se centra en la optimización combinatoria y las metaheurísticas, con aplicaciones en la logística, el transporte y la producción. Ha publicado numerosos trabajos, entre libros, capítulos de libro y artículos en revistas indexadas. Entre ellos:</p>
+      <ul class="obras">
+        <li><a href="https://doi.org/10.1016/j.cor.2012.04.005" rel="noopener" lang="en">GRASP and path relinking for the equitable dispersion problem</a>, <i lang="en">Computers &amp; Operations Research</i>, 2013.</li>
+        <li><a href="https://doi.org/10.3390/su17125635" rel="noopener" lang="en">A model for a circular food supply chain using metro infrastructure for Quito’s food bank network</a>, <i lang="en">Sustainability</i>, 2025.</li>
+        <li><a href="https://doi.org/10.1007/978-3-319-07124-4_61" rel="noopener" lang="en">Diversity and equity models</a> (2018) y <a href="https://doi.org/10.1007/978-3-032-00385-0_61" rel="noopener" lang="en">Diversity optimization models</a> (2025), capítulos del <i lang="en">Handbook of Heuristics</i>, Springer.</li>
+        <li><a href="https://doi.org/10.1109/clei.2017.8226454" rel="noopener" lang="en">A multi-objective two-echelon vehicle routing problem. An urban goods movement approach for smart city logistics</a>, XLIII Latin American Computer Conference (CLEI), IEEE, 2017.</li>
+        <li><a href="https://doi.org/10.1007/978-3-031-30855-0_15" rel="noopener" lang="en">Integrated passenger-freight transportation model: Metro of Quito (Ecuador) as a case study</a>, en <i lang="en">Intelligent Transport Systems</i>, Springer, 2023.</li>
+        <li><a href="https://doi.org/10.5772/intechopen.91972" rel="noopener" lang="en">Comparative study of algorithms metaheuristics based applied to the solution of the capacitated vehicle routing problem</a>, en <i lang="en">Novel Trends in the Traveling Salesman Problem</i>, IntechOpen, 2020.</li>
+      </ul>
+      <p>ORCID: <a href="https://orcid.org/0000-0002-0011-4003" rel="noopener">0000-0002-0011-4003</a></p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="tono" id="english" lang="en">
+  <div class="ancho">
+    <h2>In English</h2>
+    <div class="prosa">
+      <p><i lang="es">Metaheurísticas: algoritmos inteligentes y códigos en Python para problemas complejos</i> is a Spanish-language textbook on heuristics and metaheuristics for combinatorial optimization, with applications in logistics, transportation and production. Each method is presented through an intuitive idea, pseudocode, a worked example and a Python implementation with a reproducible computational experiment. The <a href="https://github.com/fsandoya/metaheuristicas" rel="noopener">code</a> is open source under the MIT license.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ancho">
+    <p>© 2026 Fernando Sandoya. El texto del libro tiene todos los derechos reservados. El código se distribuye con la licencia MIT.</p>
+    <p>ISBN 978-9907-0-2502-6 · DOI <a href="https://doi.org/10.5281/zenodo.25293510" rel="noopener">10.5281/zenodo.25293510</a> · <a href="https://github.com/fsandoya/metaheuristicas" rel="noopener">github.com/fsandoya/metaheuristicas</a></p>
+  </div>
+</footer>
+</body>
+</html>
