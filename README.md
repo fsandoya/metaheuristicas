@@ -4,6 +4,8 @@ Código del libro de **Fernando Sandoya** (ORCID
 [0000-0002-0011-4003](https://orcid.org/0000-0002-0011-4003)),
 tercera edición, JB Grupo Editorial, Guayaquil, Ecuador, 2026.
 
+- **Página web del libro:**
+  <https://fsandoya.github.io/metaheuristicas/>
 - **Libro impreso:**
   [Metaheurísticas en Amazon](https://www.amazon.com/dp/990702502X)
 - **DOI:**
