@@ -11,6 +11,8 @@ tercera edición, JB Grupo Editorial, Guayaquil, Ecuador, 2026.
 - **DOI:**
   [10.5281/zenodo.25293510](https://doi.org/10.5281/zenodo.25293510)
 - **ISBN:** 978-9907-0-2502-6
+- **Indexado en:**
+  [Dialnet](https://dialnet.unirioja.es/servlet/libro?codigo=1038756)
 
 El libro enseña a entender, programar y evaluar heurísticas y
 metaheurísticas para problemas de optimización combinatoria de la
