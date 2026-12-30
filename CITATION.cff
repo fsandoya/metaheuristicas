@@ -1,0 +1,55 @@
+# Cómo citar este repositorio. GitHub lee este archivo para el botón
+# «Cite this repository», y Zenodo, para los datos de cada versión.
+cff-version: 1.2.0
+message: Si usa este código, cite por favor el libro.
+title: >-
+  Código del libro «Metaheurísticas: algoritmos inteligentes y
+  códigos en Python para problemas complejos»
+type: software
+authors:
+  - family-names: Sandoya
+    given-names: Fernando
+    orcid: "https://orcid.org/0000-0002-0011-4003"
+repository-code: "https://github.com/fsandoya/metaheuristicas"
+url: "https://fsandoya.github.io/metaheuristicas/"
+license: MIT
+abstract: >-
+  Programas en Python de la tercera edición del libro: heurísticas y
+  metaheurísticas para problemas de optimización combinatoria de la
+  logística, el transporte y la producción, con sus pruebas, las
+  instancias de prueba y las tablas y figuras que esos programas
+  escriben.
+keywords:
+  - metaheurísticas
+  - optimización combinatoria
+  - investigación de operaciones
+  - logística
+  - Python
+  - metaheuristics
+  - combinatorial optimization
+  - operations research
+  - GRASP
+  - búsqueda local
+  - recocido simulado
+  - búsqueda tabú
+  - algoritmos genéticos
+preferred-citation:
+  type: book
+  title: >-
+    Metaheurísticas: algoritmos inteligentes y códigos en Python para
+    problemas complejos
+  authors:
+    - family-names: Sandoya
+      given-names: Fernando
+      orcid: "https://orcid.org/0000-0002-0011-4003"
+  edition: "3"
+  year: 2026
+  publisher:
+    name: JB Grupo Editorial
+    city: Guayaquil
+    country: EC
+  isbn: "978-9907-0-2502-6"
+  doi: 10.5281/zenodo.25293510
+  url: "https://fsandoya.github.io/metaheuristicas/"
+  languages:
+    - es
